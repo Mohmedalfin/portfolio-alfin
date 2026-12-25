@@ -11,7 +11,7 @@
 | [04-work.md](04-work.md) | Work & Showcase | Selesai |
 | [05-project-detail.md](05-project-detail.md) | Project Detail | Selesai |
 | [06-about.md](06-about.md) | About | Selesai |
-| [07-contact.md](07-contact.md) | Contact | Belum dikerjakan |
+| [07-contact.md](07-contact.md) | Contact | Selesai |
 | [08-responsive-accessibility.md](08-responsive-accessibility.md) | Responsive & Accessibility | Belum dikerjakan |
 | [09-animation-refinement.md](09-animation-refinement.md) | Animation Refinement | Belum dikerjakan |
 | [10-audit-production.md](10-audit-production.md) | Audit & Production Readiness | Belum dikerjakan |

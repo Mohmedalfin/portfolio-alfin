@@ -1,0 +1,23 @@
+.copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+.button {
+  min-height: 2.75rem;
+  padding-inline: 1.5rem;
+  border: var(--rule-width) solid var(--rule);
+  border-radius: 100vmax;
+  cursor: pointer;
+  transition: border-color var(--dur-base) var(--ease-move);
+}
+
+.button:hover {
+  border-color: currentcolor;
+}
+
+.failed {
+  font-size: var(--fs-meta);
+}

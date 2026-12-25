@@ -27,9 +27,15 @@ Fungsi submit dipisah di satu tempat agar kelak diganti panggilan API.
 
 ## Kriteria penerimaan
 
-- [ ] Semua aturan validasi teruji, termasuk isian spasi saja.
-- [ ] Tidak ada permintaan jaringan saat submit.
-- [ ] Tidak ada teks yang menyatakan pesan sudah terkirim.
-- [ ] Form bisa diselesaikan hanya dengan keyboard, error diumumkan.
-- [ ] Salin email memberi umpan balik, dan tetap ada teks email bila clipboard gagal.
-- [ ] Kontras label, placeholder, dan error lolos AA di latar gelap.
+Diuji 25 Desember 2026 di Chromium pada lebar 320, 390, 810, 1024, dan 1440 px, serta `npm test`.
+
+- [x] Semua aturan validasi teruji, termasuk isian spasi saja (7 uji `node --test`).
+- [x] Tidak ada permintaan jaringan saat submit.
+- [x] Tidak ada teks yang menyatakan pesan sudah terkirim.
+- [x] Form bisa diselesaikan hanya dengan keyboard; fokus pindah ke field pertama yang salah dan jumlahnya diumumkan lewat `role="status"`.
+- [x] Salin email memberi umpan balik; bila clipboard ditolak atau tidak ada, muncul pesan gagal dan teks email tetap terlihat.
+- [x] Kontras di latar gelap: label dan placeholder 7,5:1, error 8:1.
+
+Teks situs berbahasa Inggris, jadi kalimat "belum terkirim" ditulis: "This form is not connected to a server yet, so your message has not been sent."
+
+**Belum dinilai:** pembaca layar sungguhan, pembukaan `mailto:` di aplikasi email Windows, Firefox, Safari, dan perangkat fisik.

@@ -1,0 +1,97 @@
+.form {
+  min-width: 0;
+}
+
+.field {
+  margin-top: 2rem;
+}
+
+.label {
+  display: block;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.control {
+  width: 100%;
+  padding-block: 0.75rem;
+  border: 0;
+  border-bottom: var(--rule-width) solid var(--rule);
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--fs-h2);
+  line-height: 1.3;
+  transition: border-color var(--dur-fast) var(--ease-move);
+}
+
+textarea.control {
+  min-height: 9rem;
+  resize: vertical;
+  field-sizing: content;
+}
+
+.control::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.control:hover {
+  border-color: var(--muted);
+}
+
+.control[aria-invalid='true'] {
+  border-color: var(--accent-on-ink);
+}
+
+/* Reserved, so an error appearing on blur never moves the button away from a click. */
+.error {
+  min-height: 1.6em;
+  margin-top: 0.5rem;
+  color: var(--accent-on-ink);
+  font-size: var(--fs-meta);
+}
+
+.divider {
+  display: flex;
+  justify-content: flex-end;
+  height: var(--rule-width);
+  margin-block: 6rem 5rem;
+  background: var(--rule);
+}
+
+/* The button sits across the line. */
+.action {
+  align-self: center;
+  margin-right: 8%;
+}
+
+.result:not(:empty) {
+  display: grid;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  border: var(--rule-width) solid var(--rule);
+}
+
+.notice {
+  font-size: 1.25em;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.mail {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 1.5rem;
+  border-radius: 100vmax;
+  background: var(--paper-on-dark);
+  color: var(--ink-on-light);
+  text-decoration: none;
+}

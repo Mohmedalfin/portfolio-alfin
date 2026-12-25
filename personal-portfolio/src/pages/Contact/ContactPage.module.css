@@ -1,0 +1,48 @@
+/* The one dark page: the light-page tokens are swapped for everything inside it. */
+.page {
+  --paper-on-dark: var(--paper);
+  --ink-on-light: var(--ink);
+  --muted: var(--muted-on-ink);
+  --rule: var(--rule-on-ink);
+  --focus: var(--paper);
+  padding-block: calc(var(--header-height) + var(--space-section) * 0.6) var(--space-section);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.layout {
+  row-gap: 4rem;
+}
+
+.header,
+.aside,
+.main {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.title {
+  font-size: min(var(--fs-display), 11vw);
+}
+
+.line {
+  display: block;
+}
+
+.intro {
+  max-width: 45ch;
+  margin-top: 2rem;
+}
+
+@media (min-width: 1024px) {
+  .main {
+    grid-column: 1 / 8;
+    grid-row: 2;
+  }
+
+  .aside {
+    grid-column: 9 / -1;
+    grid-row: 2;
+    padding-top: 2rem;
+  }
+}

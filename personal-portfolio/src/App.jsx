@@ -59,7 +59,7 @@ const router = createBrowserRouter(
           // Errors below this route keep the layout around them.
           ErrorBoundary: RouteError,
           children: [
-            // `overlayHeader` lays the header over a dark hero; `footer` closes the page.
+            // `overlayHeader` lays the header over a dark top; `footer` closes the page.
             {
               index: true,
               loader: homeLoader,
@@ -89,6 +89,7 @@ const router = createBrowserRouter(
               path: 'contact',
               loader: getSite,
               lazy: lazyPage(pages.contact),
+              handle: { overlayHeader: true, footer: 'bar' },
             },
             { path: '*', Component: NotFoundPage },
           ],

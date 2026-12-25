@@ -8,8 +8,8 @@
 | 03 Homepage | Selesai, disetujui |
 | 04 Work | Selesai, disetujui |
 | 05 Project Detail | Selesai, disetujui |
-| 06 About | Selesai, menunggu persetujuan |
-| 07 Contact | Belum |
+| 06 About | Selesai, disetujui |
+| 07 Contact | Selesai, menunggu persetujuan |
 | 08 Responsive & Accessibility | Belum |
 | 09 Animation Refinement | Belum |
 | 10 Audit & Production | Belum |
@@ -255,4 +255,41 @@
 - Foto kedua belum ada: ganti di `data/about.js` (`photos`).
 - Semua teks, organisasi, dan institusi masih contoh.
 - Durasi transisi halaman terukur 0,89–0,95 detik, target ≤0,9 detik; ditinjau di Phase 09.
+- Firefox, Safari, dan perangkat fisik belum diuji.
+
+## Phase 07 — 25 Desember 2026
+
+**Dibuat**
+
+| Bagian | File |
+|---|---|
+| Section Contact | `sections/{ContactForm,ContactDetails}` |
+| Tombol salin | `components/common/CopyButton` |
+| Aturan form | `utils/validateContact` dan ujinya |
+| Titik kirim | `services/contact` dan ujinya |
+
+**Diubah:** `ContactPage` (halaman gelap), `App.jsx` (header terang, footer ringkas), `data/site.js`, `package.json` (skrip `npm test`, memakai test runner bawaan Node). Tanpa dependency baru.
+
+**Pengujian:** hasil ada di [PRD 07](../prd/07-contact.md#kriteria-penerimaan). Tambahan:
+
+- Klik tombol kirim dari field kosong tetap mengenai tombol: tempat pesan error sudah disediakan.
+- Isian tidak hilang setelah submit; mengubah isian menyembunyikan hasil sebelumnya.
+- CLS 0 dan tidak ada overflow horizontal di semua lebar.
+- Uji Phase 02–06 diulang dan lolos. JavaScript awal 167 KB gzip.
+
+**Bug yang ditemukan dan sudah diperbaiki:** daftar sosial menampilkan bullet.
+
+**Keputusan teknis**
+
+- Tombol berlabel "Prepare message", bukan "Send", karena tidak ada yang dikirim.
+- Email dan sosial berada sebelum form di DOM: di ponsel tampil lebih dulu, dan urutan Tab sama dengan urutan baca.
+- Pesan panjang diberi catatan bahwa sebagian aplikasi email memotong `mailto:`; tombol salin pesan jadi cadangannya.
+- `submitContact` di `services/contact.js` adalah satu-satunya yang perlu diganti saat ada API.
+
+**Sisa**
+
+- Belum ada backend: pesan tidak terkirim dari form.
+- Alamat email dan sosial masih contoh.
+- Sosial dan jam lokal tampil dua kali (kolom kanan dan footer ringkas), sesuai susunan PRD.
+- Durasi transisi halaman kini terukur 0,88–0,95 detik (target ≤0,9 detik); ditinjau di Phase 09.
 - Firefox, Safari, dan perangkat fisik belum diuji.
