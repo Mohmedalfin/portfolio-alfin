@@ -9,7 +9,7 @@ Versi diperiksa di registry npm pada 25 Desember 2026.
 | `react`, `react-dom` | 19.3 | runtime | Ditentukan brief |
 | `react-router` | 8.5 | runtime | Routing, loader data, route lazy |
 | `gsap` | 3.15 | runtime | Timeline, ScrollTrigger. Lisensi standar gratis, bukan MIT |
-| `@gsap/react` | 2.1 | runtime | `useGSAP` untuk animasi scroll. **Dipasang di Phase 03**, saat pertama dibutuhkan |
+| `@gsap/react` | 2.1 | runtime | `useGSAP` untuk animasi scroll (dipasang di Phase 03) |
 | `lenis` | 1.3 | runtime | Smooth scroll di atas scroll native (MIT) |
 | `vite`, `@vitejs/plugin-react` | 8.4 / 6.4 | dev | Ditentukan brief |
 | `eslint`, `@eslint/js`, `eslint-plugin-react-hooks`, `globals` | 10 / 10 / 7 / 17 | dev | Pemeriksaan error |
@@ -148,7 +148,9 @@ klik TransitionLink → kunci scroll → tirai menutup, chunk halaman dimuat par
 
 Klik dengan Ctrl/Cmd/tengah dibiarkan normal. Klik selama transisi diabaikan. Tombol back/forward berganti tanpa tirai; bila ditekan selagi tirai menutup, pilihan pengunjung yang dipakai.
 
-Pemilik: `components/motion/MotionProvider.jsx` (fase, preloader, transisi, menu), `PageCurtain.jsx` (tampilan tirai), `hooks/useScrollManager.js` (Lenis dan kunci scroll), `hooks/useEntrance.js` (`[data-enter]`).
+Pemilik: `components/motion/MotionProvider.jsx` (fase, preloader, transisi, menu), `PageCurtain.jsx` (tampilan tirai), `hooks/useScrollManager.js` (Lenis dan kunci scroll), `hooks/useEntrance.js` (`[data-enter]`). Reveal dan efek scroll: `FadeIn`, `WordReveal`, `Scrub`, `Marquee`.
+
+Route menentukan tampilan layout lewat `handle`: `overlayHeader` (header terang di atas hero) dan `footer`.
 
 ### Urutan lapisan
 

@@ -20,6 +20,8 @@
 
 .toggle {
   background: var(--ink);
+  /* A hairline that only shows on dark backgrounds, where the circle would disappear. */
+  box-shadow: 0 0 0 var(--rule-width) var(--rule-on-ink);
 }
 
 .toggle[aria-expanded='true'] {

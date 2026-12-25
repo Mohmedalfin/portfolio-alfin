@@ -18,8 +18,13 @@ import {
 const lazyPage = (load) => async () => ({ Component: (await load()).default });
 
 async function homeLoader() {
-  const [site, projects] = await Promise.all([getSite(), getFeaturedProjects()]);
-  return { ...site, projects };
+  const [site, projects, all, about] = await Promise.all([
+    getSite(),
+    getFeaturedProjects(),
+    getProjects(),
+    getAbout(),
+  ]);
+  return { ...site, projects, total: all.length, about };
 }
 
 async function workLoader() {
@@ -53,7 +58,13 @@ const router = createBrowserRouter(
           // Errors below this route keep the layout around them.
           ErrorBoundary: RouteError,
           children: [
-            { index: true, loader: homeLoader, Component: HomePage },
+            // `overlayHeader` lays the header over a dark hero; `footer` closes the page.
+            {
+              index: true,
+              loader: homeLoader,
+              Component: HomePage,
+              handle: { overlayHeader: true, footer: true },
+            },
             {
               path: 'work',
               loader: workLoader,

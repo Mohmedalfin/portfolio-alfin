@@ -1,0 +1,49 @@
+.label,
+.body {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 1024px) {
+  .label {
+    grid-column: 1 / 4;
+  }
+
+  .body {
+    grid-column: 4 / -1;
+  }
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2.5rem;
+}
+
+.lead {
+  max-width: 28ch;
+  font-size: var(--fs-h2);
+  line-height: 1.2;
+}
+
+.services {
+  align-self: stretch;
+  border-top: var(--rule-width) solid var(--rule);
+}
+
+.service {
+  display: grid;
+  gap: 0.25rem var(--space-gap);
+  padding-block: 1.5rem;
+  border-bottom: var(--rule-width) solid var(--rule);
+}
+
+@media (min-width: 640px) {
+  .service {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+}
+
+.name {
+  font-size: 1.35em;
+}

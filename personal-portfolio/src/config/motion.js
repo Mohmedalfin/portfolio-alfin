@@ -23,4 +23,9 @@ export const motion = {
   },
   buttonFill: { duration: 0.6, ease: 'power2.inOut' },
   menuToggle: { revealAfter: 0.3 },
+  // Scroll-triggered reveals.
+  words: { duration: 1, stagger: 0.012, ease: 'power3.out', start: 'top 90%' },
+  fade: { y: 32, duration: 1.4, ease: 'expo.out', start: 'top 95%' },
+  // Pixels per second; `turn` is how long a change of direction takes.
+  marquee: { speed: 116, turn: 0.6 },
 };

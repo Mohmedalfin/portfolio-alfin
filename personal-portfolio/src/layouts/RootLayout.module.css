@@ -1,4 +1,14 @@
+/* Keeps the header inside the body's padding while the scroll lock stands in for the scrollbar. */
+.shell {
+  position: relative;
+}
+
 .main {
   min-height: 70svh;
+  padding-top: var(--header-height);
   padding-bottom: var(--space-section);
+}
+
+.main[data-overlay-header] {
+  padding-top: 0;
 }

@@ -59,7 +59,7 @@ Tidak ada kode, gambar, ikon, atau teks referensi yang disalin. Hindari juga: gr
 --hero-bg: #5e605a;        /* teks paper di atasnya 5.64:1 */
 ```
 
-`--hero-bg` bersifat sementara: dikunci setelah foto diterima, karena warna pakaian menentukan keterbacaan marquee yang menimpanya.
+`--hero-bg` dikunci di Phase 03: pakaian di foto gelap, sehingga marquee berwarna kertas tetap terbaca.
 
 Grid 12 / 6 / 4 kolom. Sudut gambar siku. Lingkaran hanya untuk tombol bulat, tombol menu, cursor, titik aktif.
 

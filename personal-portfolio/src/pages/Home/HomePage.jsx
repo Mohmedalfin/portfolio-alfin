@@ -1,28 +1,31 @@
 import { useLoaderData } from 'react-router';
 import PageTitle from '../../components/common/PageTitle.jsx';
-import ProjectLinks from '../../components/common/ProjectLinks.jsx';
-import ResponsiveImage from '../../components/common/ResponsiveImage.jsx';
-import styles from './HomePage.module.css';
+import AboutPreview from '../../sections/AboutPreview/AboutPreview.jsx';
+import FeaturedWork from '../../sections/FeaturedWork/FeaturedWork.jsx';
+import Hero from '../../sections/Hero/Hero.jsx';
+import Intro from '../../sections/Intro/Intro.jsx';
 
 export default function HomePage() {
-  const { profile, copy, projects } = useLoaderData();
+  const { profile, copy, projects, total, about } = useLoaderData();
 
   return (
     <>
       <PageTitle />
-      <div className={styles.intro}>
-        <div className="container" data-enter>
-          <h1>{profile.name}</h1>
-          <p>{profile.role}</p>
-        </div>
-        <div data-enter>
-          <ResponsiveImage image={profile.portrait} priority className={styles.portrait} />
-        </div>
-      </div>
-      <section className="container section">
-        <h2>{copy.headings.featured}</h2>
-        <ProjectLinks projects={projects} />
-      </section>
+      <Hero profile={profile} />
+      <Intro headline={profile.headline} text={profile.intro} action={copy.actions.aboutMe} />
+      <FeaturedWork
+        projects={projects}
+        total={total}
+        label={copy.headings.featured}
+        action={copy.actions.allWork}
+      />
+      <AboutPreview
+        lead={about.story.at(-1)}
+        services={about.services}
+        skills={about.skills}
+        label={copy.headings.howIWork}
+        action={copy.actions.moreAbout}
+      />
     </>
   );
 }

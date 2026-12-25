@@ -38,13 +38,15 @@ Aturan: wajah tidak pernah tertutup teks; rasio foto tidak diubah; `<h1>` berisi
 
 ## Kriteria penerimaan
 
-- [ ] Komposisi hero sesuai tabel di 390, 810, 1440 px dan 1440×700.
-- [ ] Foto dimuat prioritas, punya `width`/`height`, tidak terdistorsi.
-- [ ] Teks informatif di hero lolos kontras AA.
-- [ ] Teks reveal tetap terbaca utuh oleh pembaca layar.
-- [ ] Parallax dan marquee mati saat reduced motion.
-- [ ] Di perangkat sentuh, setiap proyek pilihan punya gambar.
-- [ ] CLS ≤0.1, LCP ≤2.5s.
+Hasil pengujian 25 Desember 2026, Chromium, build `preview`.
+
+- [x] Komposisi hero sesuai tabel di 390, 810, 1440 px dan 1440×700. Diperiksa juga 360×640, 375×667, 640×900, 844×390, 1024×768, 1280×720, 2560×1440: wajah tidak tertutup teks.
+- [x] Foto dimuat prioritas, punya `width`/`height`, tidak terdistorsi (rasio tampil 1,047; berkas 1,048).
+- [x] Teks informatif di hero lolos kontras AA (kertas di atas `--hero-bg` 5,66:1).
+- [x] Teks reveal tetap terbaca utuh oleh pembaca layar.
+- [x] Parallax dan marquee mati saat reduced motion.
+- [x] Di perangkat sentuh, setiap proyek pilihan punya gambar (di desktop gambar tidak diunduh).
+- [ ] CLS ≤0.1, LCP ≤2.5s. **CLS lolos** (≤0,002). **LCP belum lolos di ponsel lambat simulasi** (4G lambat, CPU 4×): 2,53–2,55s, dan pada kunjungan pertama konten baru terlihat ±2,9s karena preloader. Tanpa pembatasan: 0,7s. Lihat [PROGRESS](../progress/PROGRESS.md#phase-03--25-desember-2026).
 
 ## Catatan foto
 

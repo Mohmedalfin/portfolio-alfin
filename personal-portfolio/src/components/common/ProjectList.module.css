@@ -1,0 +1,84 @@
+/* Cards: the default, for touch screens and narrow windows. */
+.list {
+  display: grid;
+  gap: calc(var(--space-gap) * 1.5) var(--space-gap);
+}
+
+@media (min-width: 640px) {
+  .list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.link {
+  display: block;
+  text-decoration: none;
+}
+
+.media {
+  display: block;
+  aspect-ratio: 1;
+  margin-bottom: 0.75rem;
+}
+
+.media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.title {
+  font-size: var(--fs-h2);
+}
+
+.meta {
+  display: block;
+}
+
+/* Rows: room and a pointer that can hover. */
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .list {
+    display: block;
+    border-top: var(--rule-width) solid var(--rule);
+  }
+
+  .item {
+    border-bottom: var(--rule-width) solid var(--rule);
+    transition: opacity var(--dur-base) var(--ease-move);
+  }
+
+  .list:hover .item:not(:hover) {
+    opacity: 0.45;
+  }
+
+  .link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-gap);
+    padding: 3.5rem var(--space-gap);
+  }
+
+  .media {
+    display: none;
+  }
+
+  .title {
+    font-size: var(--fs-h1);
+  }
+
+  .title,
+  .meta {
+    transition: transform var(--dur-base) var(--ease-move);
+  }
+
+  .link:hover .title,
+  .link:focus-visible .title {
+    transform: translateX(-0.75rem);
+  }
+
+  .link:hover .meta,
+  .link:focus-visible .meta {
+    transform: translateX(0.75rem);
+  }
+}

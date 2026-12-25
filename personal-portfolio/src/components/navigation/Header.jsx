@@ -5,9 +5,9 @@ import TransitionLink from '../motion/TransitionLink.jsx';
 import styles from './Header.module.css';
 
 /** Scrolls away with the page; the menu button takes over after that, and always on small screens. */
-export default function Header({ name, items }) {
+export default function Header({ name, items, overlay = false }) {
   return (
-    <header className={`container ${styles.header}`}>
+    <header className={`container ${styles.header} ${overlay ? styles.overlay : ''}`}>
       <Magnetic strength={20}>
         <TransitionLink to={paths.home} className={styles.name}>
           {name}

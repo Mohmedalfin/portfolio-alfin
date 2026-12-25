@@ -1,0 +1,20 @@
+.marquee {
+  overflow: hidden;
+  line-height: var(--lh-tight);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+}
+
+.item {
+  display: block;
+  letter-spacing: -0.02em;
+}
+
+.separator {
+  padding-inline: 0.3em;
+}

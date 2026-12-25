@@ -1,9 +1,23 @@
+/*
+ * Outside the flow on every page, so switching between a light page and a dark hero moves nothing.
+ * `main` leaves room for it.
+ */
 .header {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-gap);
-  min-height: 6rem;
+  height: var(--header-height);
+}
+
+/* Over a dark hero. */
+.overlay {
+  --focus: var(--paper);
+  color: var(--paper);
 }
 
 .name,

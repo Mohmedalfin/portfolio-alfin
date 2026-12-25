@@ -44,8 +44,8 @@ Komponen dibuat sekali di phase pemiliknya, lalu dipakai ulang.
 |---|---|---|
 | `RootLayout`, `ResponsiveImage`, service konten | 01 | semua |
 | `Header`, `MenuToggle`, `MenuOverlay`, `Preloader`, `Curtain`, `TransitionLink`, `Magnetic`, `RoundButton`, provider scroll | 02 | semua |
-| `PillButton`, `Divider`, `SectionLabel` | 03 | 04–07 |
-| `Marquee`, `WordReveal` | 03 | 05, 06 |
+| `PillButton`, `SectionLabel` (garis pemisah cukup CSS, tanpa komponen) | 03 | 04–07 |
+| `Marquee`, `WordReveal`, `FadeIn`, `Scrub` | 03 | 05, 06 |
 | `ProjectList` dan kartu proyek (menggantikan `ProjectLinks`) | 03 | 04 |
 | `Footer`, `ContactCta`, `LocalTime` | 03 | 04, 06, 07 (varian ringkas) |
 | `FloatingPreview`, `CursorBadge` | 04 | Home otomatis ikut mendapatnya |

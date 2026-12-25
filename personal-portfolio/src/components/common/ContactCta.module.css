@@ -1,0 +1,41 @@
+.cta {
+  padding-block: var(--space-section) calc(var(--space-section) * 0.5);
+}
+
+.title {
+  font-size: var(--fs-display);
+}
+
+.line {
+  display: block;
+}
+
+.divider {
+  display: flex;
+  justify-content: flex-end;
+  height: var(--rule-width);
+  margin-block: 6rem 7rem;
+  background: var(--rule-on-ink);
+}
+
+/* The button sits across the line. */
+.action {
+  align-self: center;
+  margin-right: 8%;
+}
+
+.email {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3.5rem;
+  padding-inline: 2rem;
+  border: var(--rule-width) solid var(--rule-on-ink);
+  border-radius: 100vmax;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: border-color var(--dur-base) var(--ease-move);
+}
+
+.email:hover {
+  border-color: var(--paper);
+}

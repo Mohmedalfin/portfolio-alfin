@@ -7,7 +7,7 @@
 | [00-roadmap.md](00-roadmap.md) | Urutan, dependensi, kepemilikan komponen, risiko | Disetujui |
 | [01-foundation.md](01-foundation.md) | Project Initialization & Foundation | Selesai |
 | [02-navigation-motion.md](02-navigation-motion.md) | Global Navigation & Motion | Selesai |
-| [03-homepage.md](03-homepage.md) | Homepage | Belum dikerjakan |
+| [03-homepage.md](03-homepage.md) | Homepage | Selesai |
 | [04-work.md](04-work.md) | Work & Showcase | Belum dikerjakan |
 | [05-project-detail.md](05-project-detail.md) | Project Detail | Belum dikerjakan |
 | [06-about.md](06-about.md) | About | Belum dikerjakan |

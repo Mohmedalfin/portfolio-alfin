@@ -1,0 +1,38 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 4rem;
+  padding-inline: 2.75rem;
+  border: var(--rule-width) solid var(--rule);
+  border-radius: 100vmax;
+  text-decoration: none;
+  transition:
+    background-color var(--dur-base) var(--ease-move),
+    color var(--dur-base) var(--ease-move),
+    border-color var(--dur-base) var(--ease-move);
+}
+
+.button:focus-visible {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+@media (hover: hover) {
+  .button:hover {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+  }
+}
+
+.label {
+  display: inline-block;
+}
+
+.count {
+  margin-left: 0.4em;
+  font-family: var(--font-mono);
+  font-size: 0.7em;
+}

@@ -4,8 +4,8 @@
 |---|---|
 | 00 Planning & Preparation | Selesai, disetujui |
 | 01 Foundation | Selesai, disetujui |
-| 02 Navigation & Motion | Selesai, menunggu persetujuan |
-| 03 Homepage | Belum |
+| 02 Navigation & Motion | Selesai, disetujui |
+| 03 Homepage | Selesai, menunggu persetujuan |
 | 04 Work | Belum |
 | 05 Project Detail | Belum |
 | 06 About | Belum |
@@ -114,3 +114,46 @@
 - `RoundButton` baru dipakai di 404 dan tombol menu; pemakaian utamanya di Phase 03.
 - Header di atas hero gelap belum diberi warna terang (Phase 03).
 - Rasa gerak perlu dinilai pemilik; Firefox, Safari, dan perangkat fisik belum diuji.
+
+## Phase 03 — 25 Desember 2026
+
+**Dibuat**
+
+| Bagian | File |
+|---|---|
+| Section Home | `sections/{Hero,Intro,FeaturedWork,AboutPreview}` |
+| Gerak | `components/motion/{Marquee,WordReveal,FadeIn,Scrub}` |
+| Komponen bersama | `components/common/{ProjectList,ContactCta,Footer,LocalTime}`, `components/ui/{PillButton,SectionLabel}` |
+
+**Diubah:** `HomePage`, `WorkPage` (memakai `ProjectList`), `App.jsx` (data Home dan `handle`), `RootLayout`, `Header`, `MenuToggle`, `data/site.js`, `config/motion.js`, `animations/gsap.js`, `tokens.css`, `base.css`.
+**Dihapus:** `ProjectLinks`, `HomePage.module.css`. **Dependency baru:** `@gsap/react`.
+
+**Pengujian:** hasil ada di [PRD 03](../prd/03-homepage.md#kriteria-penerimaan). Tambahan:
+
+- Marquee 115 px/s, berbalik saat scroll naik, berhenti di luar layar.
+- Footer: lengkung mengempis dari 0,96 ke 0 di dasar halaman.
+- Keyboard: urutan Tab sesuai tampilan, tanpa berhenti di elemen tersembunyi.
+- Setelah 18 kali pindah halaman (termasuk back/forward): listener, node, tween, dan ScrollTrigger tidak bertambah.
+- Uji Phase 02 diulang dan lolos. JavaScript awal 164 KB gzip.
+
+**Bug yang ditemukan dan sudah diperbaiki**
+
+1. Pindah dari Home menggeser seluruh konten 96 px (CLS 0,067–0,114). Header kini selalu di luar alur.
+2. Wajah tertutup teks di 2560×1440, 844×390, dan 360×640.
+3. Tombol menu nyaris tak terlihat di atas footer gelap.
+
+**Keputusan teknis**
+
+- Warna `--hero-bg` dipertahankan: pakaian di foto gelap, sehingga marquee berwarna kertas tetap kontras.
+- Parallax horizontal pada nama (riset A6) tidak dipakai: marquee sudah bergerak dan berbalik arah.
+- Tinggi foto dibatasi 1225px (tinggi berkas).
+- Footer dirender layout lewat `handle`, agar menjadi landmark `contentinfo`.
+- Preload foto di HTML dicoba dan ditolak: LCP kunjungan pertama memburuk dari 2,54s ke 3,0s.
+
+**Sisa**
+
+- LCP di ponsel lambat (lihat di atas), untuk diputuskan di Phase 10. Pilihan: persingkat atau lewati preloader bila muat sudah lama; perkecil JavaScript awal.
+- Foto 1284×1225 agak lunak di layar retina desktop (R13); berkas asli yang lebih besar akan memperbaikinya.
+- Halaman Work, About, dan Contact belum memakai footer (dipasang di phase masing-masing).
+- Kalimat di Home (judul, perkenalan, ajakan) masih contoh.
+- Firefox, Safari, dan perangkat fisik belum diuji.

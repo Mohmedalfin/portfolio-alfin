@@ -1,0 +1,6 @@
+.label {
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  line-height: var(--lh-body);
+  text-transform: uppercase;
+}

@@ -1,0 +1,12 @@
+.mask {
+  display: inline-block;
+  overflow: hidden;
+  /* Room for descenders inside the clipping box, without changing the line height. */
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+  vertical-align: top;
+}
+
+.word {
+  display: inline-block;
+}

@@ -27,6 +27,7 @@
   --space-gutter: clamp(1.25rem, 6vw, 7rem);
   --space-gap: clamp(1rem, 2.5vw, 2rem);
   --container-max: 100rem;
+  --header-height: 6rem;
   --rule-width: 1px;
 
   /* Motion used by CSS transitions (JavaScript values live in config/motion.js) */

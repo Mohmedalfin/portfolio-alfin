@@ -1,0 +1,147 @@
+/*
+ * One screen tall on small devices; a little more on wide ones, to invite scrolling.
+ * `--fold` is the part below the first screen, so content can be placed above it.
+ */
+.hero {
+  --focus: var(--paper);
+  --height: max(100svh, 34rem);
+  --fold: calc(var(--height) - 100svh);
+  /* Type size of the marquee; the role sits just above it. */
+  --name: 7rem;
+  position: relative;
+  height: var(--height);
+  overflow: hidden;
+  background: var(--hero-bg);
+  color: var(--paper);
+}
+
+@media (min-width: 640px) {
+  .hero {
+    --name: max(9rem, 15vw);
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero {
+    --height: max(115svh, 44rem);
+  }
+}
+
+/* Landscape phones: keep the face clear of the name. */
+@media (max-height: 32rem) {
+  .hero {
+    --height: max(100svh, 30rem);
+    --name: 5rem;
+  }
+}
+
+/* Centred and standing on the bottom edge. Only the height is set, so the ratio holds. */
+.photo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.photo > div,
+.rise {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  height: 100%;
+}
+
+.portrait {
+  flex: none;
+  width: auto;
+  max-width: none;
+  /* The file is 1225px tall; a taller display would only magnify it. */
+  height: min(68%, 1225px);
+}
+
+@media (min-width: 640px) {
+  .portrait {
+    height: min(82%, 1225px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .portrait {
+    height: min(90%, 1225px);
+  }
+}
+
+.status {
+  position: absolute;
+  top: 6.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+}
+
+.role {
+  position: absolute;
+  right: var(--space-gutter);
+  bottom: calc(var(--fold) + var(--name) + 2rem);
+}
+
+.arrow {
+  width: 1.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.arrow svg {
+  width: 100%;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.5;
+}
+
+.heading {
+  font-size: var(--fs-h2);
+}
+
+/* One word per line. */
+.roleText {
+  display: block;
+  width: min-content;
+}
+
+.name {
+  position: absolute;
+  inset-inline: 0;
+  bottom: calc(var(--fold) + 1rem);
+}
+
+.marquee {
+  font-size: var(--name);
+}
+
+@media (min-width: 1024px) {
+  .arrow {
+    margin-bottom: 1.5rem;
+  }
+
+  .status {
+    align-items: flex-start;
+    top: auto;
+    bottom: calc(var(--fold) + 52%);
+    right: auto;
+    left: 0;
+    width: auto;
+    flex-direction: column;
+  }
+
+  .role {
+    bottom: calc(var(--fold) + 46%);
+    right: calc(var(--space-gutter) * 1.25);
+  }
+}
+
+/* Short and narrow: lift the status line above the head. */
+@media (max-height: 32rem) and (max-width: 1023px) {
+  .status {
+    top: 4.5rem;
+  }
+}

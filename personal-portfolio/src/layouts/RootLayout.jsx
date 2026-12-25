@@ -1,5 +1,6 @@
 import { useCallback, useRef } from 'react';
-import { Outlet, ScrollRestoration, useLoaderData, useLocation } from 'react-router';
+import { Outlet, ScrollRestoration, useLoaderData, useLocation, useMatches } from 'react-router';
+import Footer from '../components/common/Footer.jsx';
 import MotionProvider from '../components/motion/MotionProvider.jsx';
 import Header from '../components/navigation/Header.jsx';
 import MenuOverlay from '../components/navigation/MenuOverlay.jsx';
@@ -16,17 +17,18 @@ function Shell({ profile, navigation, socials, copy }) {
   const { covered, menuOpen } = useMotion();
   const { pathname } = useLocation();
   const mainRef = useRef(null);
+  const handle = useMatches().at(-1)?.handle ?? {};
   useEntrance(mainRef, covered, pathname);
 
   return (
     // Nothing is reachable behind the curtain; behind the open menu only its button and panel are.
     // The menu button sits before the content so keyboard users reach it early.
-    <div inert={covered}>
+    <div inert={covered} className={styles.shell}>
       <div inert={menuOpen}>
         <a className="skip-link" href="#main">
           {copy.skipToContent}
         </a>
-        <Header name={profile.shortName} items={navigation} />
+        <Header name={profile.shortName} items={navigation} overlay={handle.overlayHeader} />
       </div>
       <MenuToggle label={copy.menu.toggle} controls={MENU_ID} />
       <MenuOverlay
@@ -35,9 +37,22 @@ function Shell({ profile, navigation, socials, copy }) {
         socials={socials}
         copy={copy.menu}
       />
-      <main ref={mainRef} id="main" tabIndex={-1} inert={menuOpen} className={styles.main}>
+      <main
+        ref={mainRef}
+        id="main"
+        tabIndex={-1}
+        inert={menuOpen}
+        className={styles.main}
+        data-overlay-header={handle.overlayHeader || undefined}
+      >
         <Outlet />
       </main>
+      {handle.footer && (
+        <div inert={menuOpen}>
+          {/* Remounted per page so its scroll positions are measured afresh. */}
+          <Footer key={pathname} profile={profile} socials={socials} copy={copy} />
+        </div>
+      )}
     </div>
   );
 }
