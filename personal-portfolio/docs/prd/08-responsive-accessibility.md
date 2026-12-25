@@ -25,10 +25,16 @@
 
 ## Kriteria penerimaan
 
-- [ ] Seluruh matriks diperiksa di Chromium dengan screenshot.
-- [ ] Audit otomatis aksesibilitas (axe-core, dijalankan di luar proyek) tanpa pelanggaran serius atau kritis.
-- [ ] Alur utama selesai hanya dengan keyboard.
-- [ ] Daftar uji manual untuk Firefox, Safari macOS, iOS Safari, dan Chrome Android diserahkan ke pemilik.
+Diuji 25 Desember 2026 di Chromium.
+
+- [x] Seluruh matriks diperiksa dengan screenshot: 10 ukuran × 6 halaman, tanpa overflow horizontal, teks terpotong, atau target sentuh di bawah 44 px. Zoom disimulasikan dengan viewport 720×450 (200%) dan 320×256 (400%).
+- [x] axe-core (dipasang di luar proyek) tanpa pelanggaran: semua halaman di semua ukuran, form berisi error dan hasil, tampilan grid, dan menu terbuka.
+- [x] Alur Home → Work → filter → detail → proyek berikutnya → Contact → form selesai hanya dengan keyboard. Setiap perhentian Tab punya cincin fokus, terlihat di layar, dan tidak tertutup elemen lain.
+- [x] Daftar uji manual diserahkan: [`../testing/manual-checklist.md`](../testing/manual-checklist.md).
+
+Kontras pasangan warna terendah 4,82:1 (aksen di atas latar terang), di atas batas AA 4,5:1.
+
+**Belum dinilai:** Firefox, Safari, perangkat fisik, zoom browser sungguhan, dan pembaca layar sungguhan.
 
 ## Batasan
 

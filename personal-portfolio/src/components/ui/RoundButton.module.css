@@ -34,4 +34,7 @@
 
 .content {
   position: relative;
+  /* Longer labels wrap instead of touching the edge of the circle. */
+  padding-inline: 0.9rem;
+  line-height: 1.3;
 }

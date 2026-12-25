@@ -13,6 +13,10 @@ import styles from './RootLayout.module.css';
 
 const MENU_ID = 'site-menu';
 
+// Every freshly loaded page has the history key 'default', so those are told apart by address.
+// Otherwise a newly typed address would open at the last page's scroll position.
+const scrollKey = ({ key, pathname, search }) => (key === 'default' ? `${pathname}${search}` : key);
+
 function Shell({ profile, navigation, socials, copy }) {
   const { covered, menuOpen } = useMotion();
   const { pathname } = useLocation();
@@ -79,7 +83,7 @@ export default function RootLayout() {
       getPageName={getPageName}
     >
       <Shell {...site} />
-      <ScrollRestoration />
+      <ScrollRestoration getKey={scrollKey} />
     </MotionProvider>
   );
 }

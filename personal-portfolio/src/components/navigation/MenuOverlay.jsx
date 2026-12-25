@@ -33,24 +33,22 @@ export default function MenuOverlay({ id, items, socials, copy }) {
         <svg className={styles.curve} viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true">
           <path d="M10 0Q-10 50 10 100Z" />
         </svg>
-        <div ref={panelRef} className={styles.panel} data-lenis-prevent>
+        <nav ref={panelRef} className={styles.panel} aria-label={copy.title} data-lenis-prevent>
           <p className={styles.label}>{copy.title}</p>
-          <nav aria-label={copy.title}>
-            <ul className={styles.links}>
-              {items.map((item, index) => (
-                <li key={item.path} style={{ '--index': index }}>
-                  <TransitionLink
-                    as={NavLink}
-                    to={item.path}
-                    end={item.path === paths.home}
-                    className={styles.link}
-                  >
-                    {item.label}
-                  </TransitionLink>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <ul className={styles.links}>
+            {items.map((item, index) => (
+              <li key={item.path} style={{ '--index': index }}>
+                <TransitionLink
+                  as={NavLink}
+                  to={item.path}
+                  end={item.path === paths.home}
+                  className={styles.link}
+                >
+                  {item.label}
+                </TransitionLink>
+              </li>
+            ))}
+          </ul>
           <div className={styles.socials}>
             <p className={styles.label}>{copy.socials}</p>
             <ul className={styles.socialList}>
@@ -63,7 +61,7 @@ export default function MenuOverlay({ id, items, socials, copy }) {
               ))}
             </ul>
           </div>
-        </div>
+        </nav>
       </div>
     </div>
   );

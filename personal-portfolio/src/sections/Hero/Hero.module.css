@@ -145,3 +145,13 @@
     top: 4.5rem;
   }
 }
+
+/*
+ * Very short and narrow, as at 400% zoom: there is no room to fit a first screen,
+ * so the parts stack down the whole hero instead of overlapping.
+ */
+@media (max-height: 24rem) and (max-width: 639px) {
+  .hero {
+    --fold: 0px;
+  }
+}

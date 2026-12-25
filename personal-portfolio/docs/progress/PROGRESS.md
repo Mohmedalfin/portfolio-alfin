@@ -9,8 +9,8 @@
 | 04 Work | Selesai, disetujui |
 | 05 Project Detail | Selesai, disetujui |
 | 06 About | Selesai, disetujui |
-| 07 Contact | Selesai, menunggu persetujuan |
-| 08 Responsive & Accessibility | Belum |
+| 07 Contact | Selesai, disetujui |
+| 08 Responsive & Accessibility | Selesai, menunggu persetujuan |
 | 09 Animation Refinement | Belum |
 | 10 Audit & Production | Belum |
 
@@ -293,3 +293,29 @@
 - Sosial dan jam lokal tampil dua kali (kolom kanan dan footer ringkas), sesuai susunan PRD.
 - Durasi transisi halaman kini terukur 0,88–0,95 detik (target ≤0,9 detik); ditinjau di Phase 09.
 - Firefox, Safari, dan perangkat fisik belum diuji.
+
+## Phase 08 — 25 Desember 2026
+
+**Dibuat:** `docs/testing/manual-checklist.md`, `pages/NotFound/NotFoundPage.module.css`.
+
+**Diubah:** `RootLayout` (kunci posisi scroll), `MenuOverlay` (panel menjadi `nav`), `RoundButton`, `Header`, `Skills`, `Hero` (gaya), `NotFoundPage`. Tanpa dependency baru di proyek.
+
+**Pengujian:** hasil ada di [PRD 08](../prd/08-responsive-accessibility.md#kriteria-penerimaan). Tambahan:
+
+- Preferensi reduced motion diubah saat halaman terbuka: animasi, smooth scroll, dan preview langsung berhenti dan semua isi terlihat; saat dikembalikan, aktif lagi.
+- Menu di layar pendek bisa digulir dengan mouse maupun sentuhan.
+- Uji Phase 02–07 diulang dan lolos, termasuk `npm test`. JavaScript awal 167 KB gzip.
+
+**Bug yang ditemukan dan sudah diperbaiki**
+
+1. Alamat yang baru diketik terbuka di posisi scroll halaman sebelumnya.
+2. Pada layar sangat pendek dan sempit (zoom 400%), bagian hero bertumpuk.
+3. Halaman 404: judul, teks, dan tombol menempel tanpa jarak.
+4. Label tombol bulat yang panjang menyentuh tepi lingkaran.
+5. Tautan "Work" di header dan "Relay" di About lebih sempit dari 44 px pada layar sentuh.
+6. Judul kecil di panel menu berada di luar landmark.
+
+**Sisa**
+
+- Firefox, Safari, perangkat fisik, dan pembaca layar menunggu uji pemilik.
+- Durasi transisi halaman (0,88–0,95 detik) ditinjau di Phase 09.
