@@ -31,4 +31,4 @@ Deploy ke publik hanya dilakukan bila diminta. GitHub Pages di repo ini saat ini
 - [ ] LCP ≤2.5s, INP ≤200 ms, CLS ≤0.1 (lab, mobile throttled).
 - [ ] Lighthouse dijalankan dan hasilnya dicatat apa adanya.
 - [ ] Deep link bekerja pada konfigurasi hosting yang dipilih.
-- [ ] Tidak ada data pribadi asli atau aset referensi di dalam build.
+- [ ] Tidak ada data dummy atau aset referensi di build yang dipublikasikan; data pribadi hanya yang disetujui pemilik.

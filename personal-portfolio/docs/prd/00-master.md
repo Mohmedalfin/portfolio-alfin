@@ -1,12 +1,12 @@
 # PRD Induk — Personal Portfolio (Frontend)
 
-Status: **draf, menunggu persetujuan** · Disusun pada Phase 00.
+Status: **disetujui** (Phase 01 dimulai atas rencana ini) · Disusun pada Phase 00.
 
 Dokumen ini berlaku untuk semua modul. PRD per modul hanya memuat hal yang khusus. Arsitektur ada di [00-architecture.md](00-architecture.md), urutan kerja di [00-roadmap.md](00-roadmap.md).
 
 ## Tujuan
 
-Situs portofolio statis bergaya editorial dan interaktif untuk seorang developer (data dummy), dengan kualitas visual dan gerak setingkat [referensi](../research/01-reference-analysis.md), identitas sendiri, dan tanpa kelemahan teknis referensi.
+Situs portofolio statis bergaya editorial dan interaktif untuk Muhammad Alfin Maulana, dengan kualitas visual dan gerak setingkat [referensi](../research/01-reference-analysis.md), identitas sendiri, dan tanpa kelemahan teknis referensi.
 
 Audiens: perekrut, calon klien, sesama developer. Aksi utama: melihat proyek, lalu menghubungi.
 
@@ -63,34 +63,27 @@ Tidak ada kode, gambar, ikon, atau teks referensi yang disalin. Hindari juga: gr
 
 Grid 12 / 6 / 4 kolom. Sudut gambar siku. Lingkaran hanya untuk tombol bulat, tombol menu, cursor, titik aktif.
 
-## Data dummy
+## Data konten
 
 | Data | Isi |
 |---|---|
-| Nama | Arka Mahesa (fiktif) |
-| Peran | Backend Developer |
-| Lokasi, zona waktu | Bandung, Indonesia · `Asia/Jakarta` |
-| Email | `halo@example.com` |
-| Sosial | tautan `https://example.com/...` |
+| Nama | Muhammad Alfin Maulana (**asli**) |
+| Foto | potret yang diberikan pemilik (**asli**) |
+| Peran, lokasi | Backend Developer · Bandung, `Asia/Jakarta` (dummy) |
+| Email, sosial | `halo@example.com`, `https://example.com/...` (dummy) |
 | Proyek | 5 fiktif: Relay, Stockline, Queuewell, Ledgerly, Beacon |
-| Kategori | API, Web App, Infrastructure |
-| Bahasa konten | Inggris (**asumsi**, bisa diganti; semua teks ada di data) |
+| Pengalaman, pendidikan | organisasi dan institusi fiktif |
+| Bahasa konten | Inggris (asumsi; semua teks ada di data) |
 
-Data pribadi asli tidak dipakai. Gambar dummy dibuat sendiri (SVG).
+Karena nama dan foto asli, **semua data dummy harus diganti sebelum situs dipublikasikan**: riwayat fiktif akan terbaca sebagai klaim nyata. Gambar proyek dibuat sendiri (SVG).
 
 ## Aset foto
 
-**Belum tersedia.** Tidak ada foto potret di repositori (semua branch remote) maupun di upload sesi perencanaan.
+`src/assets/images/portrait.webp`: 1284×1225, latar transparan, berkas asli tanpa kompresi ulang (122 KB).
 
-Spesifikasi yang dibutuhkan:
-
-- PNG atau WebP dengan **latar transparan** (sudah dipotong rapi).
-- Setengah badan sampai pinggang, kepala tidak terpotong.
-- Tinggi minimal 2000 px, tanpa diperbesar paksa.
-- Lokasi: `personal-portfolio/src/assets/images/portrait.png`, atau dilampirkan di chat.
-- Opsional: 1–2 foto lain untuk halaman About.
-
-Foto hanya boleh diubah ukuran dan format, rasio tetap. Sampai foto ada, dipakai siluet placeholder buatan sendiri, dan layout tidak boleh bergantung pada rasio tertentu. Catatan: repositori ini publik, jadi foto yang di-commit dapat dilihat siapa pun.
+- Hanya boleh diubah ukuran dan format, rasio tetap.
+- Resolusinya di bawah target 2000 px. Di layar retina desktop, foto setinggi hero akan diperbesar sekitar 1,5× dan terlihat agak lunak. Versi lebih besar dipakai bila ada (lihat R13).
+- Repositori ini publik, jadi foto dapat dilihat siapa pun.
 
 ## Persyaratan global
 
@@ -122,7 +115,7 @@ Tiap baris punya nilai default, jadi pekerjaan tidak terhenti.
 
 | # | Pertanyaan | Default | Perlu dipastikan sebelum |
 |---|---|---|---|
-| 1 | Foto potret | placeholder siluet | Phase 03 selesai |
+| 1 | Foto resolusi lebih tinggi | pakai yang ada | Phase 03 |
 | 2 | Bahasa konten | Inggris | Phase 03 |
 | 3 | Palet dan font di atas | dipakai | Phase 01 |
 | 4 | Hosting | build host-agnostic | Phase 10 |

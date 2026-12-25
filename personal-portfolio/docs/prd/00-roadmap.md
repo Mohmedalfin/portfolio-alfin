@@ -32,7 +32,6 @@ flowchart LR
   P07 --> P08
   P08 --> P09[09 Animation Refinement]
   P09 --> P10[10 Production]
-  A[/Foto potret/] -.-> P03
 ```
 
 Secara teknis 06 dan 07 hanya bergantung pada 03, tetapi tetap dikerjakan sesuai urutan.
@@ -47,7 +46,7 @@ Komponen dibuat sekali di phase pemiliknya, lalu dipakai ulang.
 | `Header`, `MenuToggle`, `MenuOverlay`, `Preloader`, `Curtain`, `TransitionLink`, `Magnetic`, `RoundButton`, provider scroll | 02 | semua |
 | `PillButton`, `Divider`, `SectionLabel` | 03 | 04–07 |
 | `Marquee`, `WordReveal` | 03 | 05, 06 |
-| `ProjectList` dan kartu proyek | 03 | 04 |
+| `ProjectList` dan kartu proyek (menggantikan `ProjectLinks`) | 03 | 04 |
 | `Footer`, `ContactCta`, `LocalTime` | 03 | 04, 06, 07 (varian ringkas) |
 | `FloatingPreview`, `CursorBadge` | 04 | Home otomatis ikut mendapatnya |
 | `FilterBar`, tampilan grid | 04 | – |
@@ -60,7 +59,7 @@ Akibat urutan ini: di akhir Phase 03 daftar proyek di Home belum punya preview m
 
 | # | Risiko | Dampak | Mitigasi | Phase |
 |---|---|---|---|---|
-| R1 | Foto potret belum ada | Komposisi hero tidak bisa dikunci | Placeholder; layout tidak bergantung rasio; hero ditinjau ulang saat foto datang | 03 |
+| R1 | ~~Foto potret belum ada~~ Selesai: foto diterima | – | – | – |
 | R2 | Marquee menimpa pakaian terang/gelap | Teks tidak terbaca | `--hero-bg` dan warna teks disetel setelah foto ada | 03 |
 | R3 | Lenis, ScrollTrigger, dan ganti route tidak sinkron | Posisi trigger salah | Satu ticker; `refresh` setelah konten dan font siap | 02 |
 | R4 | StrictMode menjalankan effect dua kali | Animasi ganda | `useGSAP`, cleanup diuji | 02 |
@@ -72,3 +71,4 @@ Akibat urutan ini: di akhir Phase 03 daftar proyek di Home belum punya preview m
 | R10 | Hanya Chromium tersedia di lingkungan kerja | Bug Safari/Firefox/iOS lolos | Fitur CSS yang luas didukung; **uji manual oleh pemilik** | 08 |
 | R11 | Hasil terlalu mirip referensi | Kehilangan identitas | Tabel identitas di [PRD induk](00-master.md#identitas-agar-bukan-klon) diperiksa di 09 dan 10 | 09, 10 |
 | R12 | Toolbar dinamis di browser mobile | Hero melompat | `svh`/`dvh` | 03, 08 |
+| R13 | Foto 1284×1225, di bawah target 2000 px | Agak lunak di layar retina | Batasi tinggi tampil, atau pakai berkas asli yang lebih besar | 03 |

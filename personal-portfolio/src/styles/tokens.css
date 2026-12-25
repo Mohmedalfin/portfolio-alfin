@@ -1,0 +1,44 @@
+:root {
+  /* Colour */
+  --paper: #f3f1ec;
+  --ink: #121311;
+  --muted: #5e605a;
+  --muted-on-ink: #a3a59e;
+  --accent: #b8431a;
+  --accent-on-ink: #ff8a5c;
+  --hero-bg: #5e605a;
+  --rule: rgb(18 19 17 / 0.18);
+  --rule-on-ink: rgb(243 241 236 / 0.2);
+
+  /* Type */
+  --font-sans: 'Instrument Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --fs-display: clamp(3.25rem, 9vw, 9rem);
+  --fs-h1: clamp(2.5rem, 6vw, 5.5rem);
+  --fs-h2: clamp(1.75rem, 3vw, 2.75rem);
+  --fs-body: clamp(1rem, 0.95rem + 0.25vw, 1.1875rem);
+  --fs-meta: 0.8125rem;
+  --lh-tight: 1.05;
+  --lh-body: 1.6;
+
+  /* Space and shape */
+  --space-section: clamp(5rem, 16vh, 11rem);
+  --space-gutter: clamp(1.25rem, 6vw, 7rem);
+  --space-gap: clamp(1rem, 2.5vw, 2rem);
+  --container-max: 100rem;
+  --rule-width: 1px;
+
+  /* Motion used by CSS transitions (JavaScript values live in config/motion.js) */
+  --ease-move: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 0.25s;
+  --dur-base: 0.5s;
+  --dur-slow: 0.8s;
+
+  /* Layers, lowest first */
+  --z-preview: 10;
+  --z-cursor: 20;
+  --z-menu: 30;
+  --z-menu-toggle: 40;
+  --z-curtain: 50;
+}

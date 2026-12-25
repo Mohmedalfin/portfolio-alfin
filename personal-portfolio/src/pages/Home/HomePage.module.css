@@ -1,0 +1,11 @@
+/* Skeleton only: the hero is composed in Phase 03. */
+.intro {
+  background: var(--hero-bg);
+  color: var(--paper);
+  padding-top: 2rem;
+}
+
+.portrait {
+  width: min(100%, 32rem);
+  margin: 2rem auto 0;
+}

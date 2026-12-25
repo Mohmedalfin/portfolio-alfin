@@ -1,7 +1,7 @@
 # PRD 03 — Homepage
 
 **Tujuan:** kesan pertama yang kuat: orang → klaim → karya → ajakan.
-**Bergantung pada:** 02. **Aset:** [foto potret](00-master.md#aset-foto) (belum ada).
+**Bergantung pada:** 02. **Aset:** [foto potret](00-master.md#aset-foto).
 
 ## Section
 
@@ -46,6 +46,6 @@ Aturan: wajah tidak pernah tertutup teks; rasio foto tidak diubah; `<h1>` berisi
 - [ ] Di perangkat sentuh, setiap proyek pilihan punya gambar.
 - [ ] CLS ≤0.1, LCP ≤2.5s.
 
-## Bila foto belum ada
+## Catatan foto
 
-Dikerjakan dengan siluet placeholder. Phase ditandai "selesai kecuali foto", dan komposisi serta `--hero-bg` ditinjau ulang setelah foto diterima.
+Pakaian di foto gelap, sehingga teks marquee berwarna kertas di atas badan tetap kontras. Potongan bawah foto harus menempel ke dasar hero. Resolusi: lihat R13 di [roadmap](00-roadmap.md#risiko-teknis).

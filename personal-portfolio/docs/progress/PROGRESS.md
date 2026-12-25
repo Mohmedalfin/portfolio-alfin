@@ -2,10 +2,10 @@
 
 | Phase | Status |
 |---|---|
-| 00 Planning & Preparation | Selesai, menunggu persetujuan |
-| 01 Foundation | Belum |
+| 00 Planning & Preparation | Selesai, disetujui |
+| 01 Foundation | Selesai, menunggu persetujuan |
 | 02 Navigation & Motion | Belum |
-| 03 Homepage | Belum (butuh foto potret) |
+| 03 Homepage | Belum |
 | 04 Work | Belum |
 | 05 Project Detail | Belum |
 | 06 About | Belum |
@@ -33,3 +33,43 @@
 - Hanya Chromium yang bisa diuji di lingkungan kerja.
 
 **Belum dikerjakan:** semua kode aplikasi. `package.json` belum ada.
+
+## Phase 01 — 25 Desember 2026
+
+**Dibuat**
+
+| Bagian | File |
+|---|---|
+| Proyek | `package.json`, `package-lock.json`, `vite.config.js`, `eslint.config.js`, `index.html`, `.nvmrc`, `.gitignore`, `public/favicon.svg` |
+| Aplikasi | `src/main.jsx`, `src/App.jsx`, `src/layouts/RootLayout.*` |
+| Data | `src/data/{profile,site,projects,about}.js`, `src/services/content.js` |
+| Desain | `src/styles/{tokens,reset,base}.css`, `src/config/{routes,media}.js` |
+| Komponen dan hook | `src/components/common/{PageTitle,ResponsiveImage,ProjectLinks}`, `src/hooks/{useMediaQuery,useReducedMotion}.js` |
+| Halaman kerangka | `src/pages/{Home,Work,ProjectDetail,About,Contact,NotFound}/` |
+| Aset | `src/assets/images/portrait.webp`, 14 SVG proyek, 2 font woff2 dan lisensi OFL |
+
+**Pengujian** (Chromium; 390×844, 810×1080, 1440×900, pada build `preview`)
+
+- Lint dan build lolos; console bersih di `preview` dan `dev`.
+- 8 URL (termasuk 2 kasus 404): satu `<h1>`, judul dokumen benar, gambar termuat dan ber-`alt`, tanpa scroll horizontal, tanpa permintaan ke host luar.
+- Navigasi antarhalaman dan tombol back tanpa muat ulang dokumen; "Next project" memutar dari terakhir ke pertama.
+- Keyboard: skip link tampil dan memindahkan fokus ke `<main>`; fokus terlihat.
+- Data: slug unik, semua gambar ada, tautan skill ke proyek valid, service mengembalikan salinan.
+- Reduced motion: belum ada animasi untuk diuji.
+
+**Keputusan teknis**
+
+- `assetsInlineLimit: 0` agar gambar kecil tidak masuk bundle JavaScript.
+- Judul dokumen diset lewat `document.title`; `<title>` React akan kalah oleh yang statis di `index.html`.
+- Loader diletakkan di luar chunk lazy supaya data dan kode diambil paralel.
+- `role` masuk ringkasan proyek karena daftar Work membutuhkannya.
+- Berkas font disalin ke `assets/fonts/`, tanpa dependency tambahan.
+- GSAP dan Lenis belum dipasang.
+
+**Kendala dan sisa**
+
+- Foto 1284×1225, di bawah target 2000 px (R13).
+- Navigasi atas dan `ProjectLinks` bersifat sementara (diganti di Phase 02 dan 03).
+- `useReducedMotion` belum dipakai sampai Phase 02.
+- Fokus belum dipindah ke `<h1>` setelah pindah halaman (Phase 02).
+- Belum diuji di Firefox, Safari, atau perangkat fisik.

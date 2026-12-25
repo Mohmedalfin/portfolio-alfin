@@ -100,10 +100,10 @@ data/*.js  →  services/content.js  →  loader route  →  halaman  →  secti
 Image      = { src, alt, width, height }
 Profile    = { name, role, headline, intro, location, timezone, availability,
                email, portrait: Image, preloaderWords: string[] }
-Project    = { slug, title, category, year, featured, order, summary, cover: Image,
+Project    = { slug, title, category, year, role, featured, order, summary, cover: Image,
                theme: { background },
                // hanya di detail
-               overview, problem, role, responsibilities: string[], stack: string[],
+               overview, problem, responsibilities: string[], stack: string[],
                documentation: [{ title, body, code? }], gallery: Image[],
                outcomes: [{ value, label }], links: { live, repo } }   // null = disembunyikan
 Experience = { organization, role, start: 'YYYY-MM', end: 'YYYY-MM' | null, summary }

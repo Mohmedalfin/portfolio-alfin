@@ -1,0 +1,9 @@
+.media {
+  display: grid;
+  gap: var(--space-gap);
+  margin-block: 2rem;
+}
+
+.media img {
+  width: 100%;
+}
