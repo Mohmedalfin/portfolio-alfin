@@ -41,8 +41,8 @@ async function projectLoader({ params }) {
 }
 
 async function aboutLoader() {
-  const [site, about] = await Promise.all([getSite(), getAbout()]);
-  return { ...site, about };
+  const [site, about, projects] = await Promise.all([getSite(), getAbout(), getProjects()]);
+  return { ...site, about, projects };
 }
 
 const router = createBrowserRouter(
@@ -83,6 +83,7 @@ const router = createBrowserRouter(
               path: 'about',
               loader: aboutLoader,
               lazy: lazyPage(pages.about),
+              handle: { footer: true },
             },
             {
               path: 'contact',

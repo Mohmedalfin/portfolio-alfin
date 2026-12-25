@@ -1,7 +1,8 @@
-import portrait from '../assets/images/portrait.webp';
+import photoPlaceholder from '../assets/images/about-placeholder.svg';
 
 // Placeholder biography. Organisations and institutions are deliberately fictional.
 export const about = {
+  summary: 'Placeholder: I build the server side of web products, from the data model to the deployment notes.',
   story: [
     'Placeholder story. I like problems where the interesting part is behind the screen: how data moves, where it can fail, and how people find out when it does.',
     'My approach is to write the contract first, keep services small, and document decisions while they are still fresh.',
@@ -56,5 +57,6 @@ export const about = {
       items: [{ name: 'Docker', projectSlugs: ['queuewell', 'beacon'] }],
     },
   ],
-  photos: [{ src: portrait, alt: 'Portrait of Muhammad Alfin Maulana', width: 1284, height: 1225 }],
+  // Replace with a real photograph other than the hero portrait; any proportion works.
+  photos: [{ src: photoPlaceholder, alt: 'Placeholder for a second photograph', width: 1200, height: 1500 }],
 };

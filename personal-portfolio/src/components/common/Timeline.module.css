@@ -1,0 +1,26 @@
+.row {
+  display: grid;
+  gap: 0.75rem var(--space-gap);
+  padding-block: 2rem;
+  border-top: var(--rule-width) solid var(--rule);
+}
+
+.row:last-child {
+  border-bottom: var(--rule-width) solid var(--rule);
+}
+
+.title {
+  margin-bottom: 0.25rem;
+  font-size: 1.6em;
+}
+
+.summary {
+  color: var(--muted);
+}
+
+@media (min-width: 1024px) {
+  .row {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) minmax(0, 3fr);
+    align-items: baseline;
+  }
+}

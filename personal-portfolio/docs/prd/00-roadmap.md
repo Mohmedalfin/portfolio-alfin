@@ -52,6 +52,7 @@ Komponen dibuat sekali di phase pemiliknya, lalu dipakai ulang.
 | `LabelledSection` | 05 | 06 |
 | `ProjectMeta`, `Gallery`, `NextProject` | 05 | – |
 | `CurveEdge` (lengkung menuju blok gelap) | 05 (dipisah dari `Footer`) | Footer, Next project |
+| `Timeline`, `formatMonth` | 06 | – |
 | `FilterBar`, `ViewToggle`, `useSwapTransition`, `useStoredChoice` | 04 | – |
 | `ProjectMeta`, `Gallery`, `NextProject` | 05 | – |
 | `ContactForm` | 07 | – |

@@ -1,0 +1,27 @@
+.header {
+  padding-top: var(--space-section);
+}
+
+.title {
+  padding-bottom: clamp(2.5rem, 8vh, 5rem);
+  border-bottom: var(--rule-width) solid var(--rule);
+  /* Small screens: keep it to the two authored lines. */
+  font-size: min(var(--fs-display), 13vw);
+}
+
+.line {
+  display: block;
+}
+
+.lead {
+  max-width: 30ch;
+  font-size: var(--fs-h2);
+  line-height: 1.25;
+}
+
+.story {
+  display: grid;
+  gap: 1rem;
+  max-width: 60ch;
+  margin-top: 2rem;
+}

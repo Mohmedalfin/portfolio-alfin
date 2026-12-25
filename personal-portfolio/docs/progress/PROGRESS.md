@@ -7,8 +7,8 @@
 | 02 Navigation & Motion | Selesai, disetujui |
 | 03 Homepage | Selesai, disetujui |
 | 04 Work | Selesai, disetujui |
-| 05 Project Detail | Selesai, menunggu persetujuan |
-| 06 About | Belum |
+| 05 Project Detail | Selesai, disetujui |
+| 06 About | Selesai, menunggu persetujuan |
 | 07 Contact | Belum |
 | 08 Responsive & Accessibility | Belum |
 | 09 Animation Refinement | Belum |
@@ -223,4 +223,36 @@
 
 - Semua teks studi kasus dan diagram masih contoh.
 - Gambar di "Next project" hanya mengintip sebagian; dengan diagram contoh yang terlihat hanya sebagian kotaknya. Dinilai lagi setelah ada gambar asli.
+- Firefox, Safari, dan perangkat fisik belum diuji.
+
+## Phase 06 — 25 Desember 2026
+
+**Dibuat**
+
+| Bagian | File |
+|---|---|
+| Section About | `sections/{AboutIntro,Services,Skills}` |
+| Daftar berperiode | `components/common/Timeline`, `utils/formatMonth` |
+| Placeholder foto | `assets/images/about-placeholder.svg` |
+
+**Diubah:** `AboutPage`, `LabelledSection` (prop `reveal`), `App.jsx` (daftar proyek dan footer), `data/{about,site}.js`. Tanpa dependency baru.
+
+**Pengujian:** hasil ada di [PRD 06](../prd/06-about.md#kriteria-penerimaan). Tambahan:
+
+- Foto bergeser halus mengikuti scroll; dengan reduced motion diam.
+- CLS 0 dan tidak ada overflow horizontal di semua lebar.
+- Uji Phase 02–05 diulang dan lolos. JavaScript awal 166 KB gzip.
+
+**Keputusan teknis**
+
+- Pergantian warna latar antarblok (A11) tidak dipakai: garis dan jarak sudah cukup memisahkan.
+- Pengalaman dan pendidikan memakai satu komponen (`Timeline`).
+- Proyek yang tidak dikenal pada data keahlian diabaikan.
+- Judul "Back ends you can trust" dibuat pendek agar tetap besar di ponsel.
+
+**Sisa**
+
+- Foto kedua belum ada: ganti di `data/about.js` (`photos`).
+- Semua teks, organisasi, dan institusi masih contoh.
+- Durasi transisi halaman terukur 0,89–0,95 detik, target ≤0,9 detik; ditinjau di Phase 09.
 - Firefox, Safari, dan perangkat fisik belum diuji.

@@ -1,0 +1,37 @@
+.group + .group {
+  margin-top: 4rem;
+}
+
+.name {
+  margin-bottom: 0.75rem;
+  font-weight: 400;
+}
+
+.skill {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem var(--space-gap);
+  padding-block: 1rem;
+  border-top: var(--rule-width) solid var(--rule);
+}
+
+.label {
+  font-size: var(--fs-h2);
+  line-height: var(--lh-tight);
+}
+
+.used {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 1.25rem;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  text-underline-offset: 0.25em;
+}

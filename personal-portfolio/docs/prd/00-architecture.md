@@ -92,7 +92,7 @@ data/*.js  →  services/content.js  →  loader route  →  halaman  →  secti
 | `getFeaturedProjects()` | yang `featured` |
 | `getProject(slug)` | detail lengkap, atau `null` |
 | `getNextProject(slug)` | proyek berikutnya, memutar |
-| `getAbout()` | `{ story, education, experience, skills, services, photos }` |
+| `getAbout()` | `{ summary, story, education, experience, skills, services, photos }` |
 
 ### Bentuk data
 
