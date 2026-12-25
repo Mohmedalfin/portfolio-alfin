@@ -1,12 +1,13 @@
 import { useLoaderData } from 'react-router';
 import LabelledSection from '../../components/common/LabelledSection.jsx';
-import PageTitle from '../../components/common/PageTitle.jsx';
+import PageMeta from '../../components/common/PageMeta.jsx';
 import Timeline from '../../components/common/Timeline.jsx';
 import FadeIn from '../../components/motion/FadeIn.jsx';
 import WordReveal from '../../components/motion/WordReveal.jsx';
 import AboutIntro from '../../sections/AboutIntro/AboutIntro.jsx';
 import Services from '../../sections/Services/Services.jsx';
 import Skills from '../../sections/Skills/Skills.jsx';
+import TitleLines from '../../components/ui/TitleLines.jsx';
 import styles from './AboutPage.module.css';
 
 export default function AboutPage() {
@@ -27,15 +28,11 @@ export default function AboutPage() {
 
   return (
     <>
-      <PageTitle title={copy.headings.about} />
+      <PageMeta title={copy.headings.about} description={copy.meta.about} />
 
       <header className={`container ${styles.header}`}>
         <h1 className={styles.title} data-enter>
-          {labels.title.map((line) => (
-            <span key={line} className={styles.line}>
-              {line}{' '}
-            </span>
-          ))}
+          <TitleLines lines={labels.title} />
         </h1>
       </header>
 

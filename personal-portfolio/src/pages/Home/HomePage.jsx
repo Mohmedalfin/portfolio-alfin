@@ -1,5 +1,5 @@
 import { useLoaderData } from 'react-router';
-import PageTitle from '../../components/common/PageTitle.jsx';
+import PageMeta from '../../components/common/PageMeta.jsx';
 import AboutPreview from '../../sections/AboutPreview/AboutPreview.jsx';
 import FeaturedWork from '../../sections/FeaturedWork/FeaturedWork.jsx';
 import Hero from '../../sections/Hero/Hero.jsx';
@@ -10,7 +10,7 @@ export default function HomePage() {
 
   return (
     <>
-      <PageTitle />
+      <PageMeta />
       <Hero profile={profile} />
       <Intro headline={profile.headline} text={profile.intro} action={copy.actions.aboutMe} />
       <FeaturedWork

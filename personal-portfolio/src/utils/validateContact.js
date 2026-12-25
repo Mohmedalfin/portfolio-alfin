@@ -1,4 +1,4 @@
-export const contactLimits = {
+const contactLimits = {
   name: { min: 2, max: 80 },
   email: { max: 254 },
   message: { min: 20, max: 2000 },

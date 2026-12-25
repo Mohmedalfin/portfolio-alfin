@@ -9,10 +9,6 @@
   font-size: min(var(--fs-display), 13vw);
 }
 
-.line {
-  display: block;
-}
-
 .lead {
   max-width: 30ch;
   font-size: var(--fs-h2);

@@ -7,10 +7,6 @@
   font-size: min(var(--fs-display), 10.5vw);
 }
 
-.line {
-  display: block;
-}
-
 .controls {
   display: flex;
   flex-wrap: wrap;

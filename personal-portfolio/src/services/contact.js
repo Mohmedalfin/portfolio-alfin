@@ -1,7 +1,7 @@
 /** Some mail programs cut off a `mailto:` address longer than this. */
 export const MAILTO_SAFE_LENGTH = 1800;
 
-export function buildMailto({ to, subject, body }) {
+function buildMailto({ to, subject, body }) {
   // Mail programs expect CRLF line breaks, and %20 rather than + for spaces.
   const lines = body.replace(/\r?\n/g, '\r\n');
   return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines)}`;

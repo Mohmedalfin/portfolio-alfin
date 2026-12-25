@@ -2,7 +2,7 @@ import { useLoaderData } from 'react-router';
 import Gallery from '../../components/common/Gallery.jsx';
 import LabelledSection from '../../components/common/LabelledSection.jsx';
 import NextProject from '../../components/common/NextProject.jsx';
-import PageTitle from '../../components/common/PageTitle.jsx';
+import PageMeta from '../../components/common/PageMeta.jsx';
 import ProjectMeta from '../../components/common/ProjectMeta.jsx';
 import ResponsiveImage from '../../components/common/ResponsiveImage.jsx';
 import Scrub from '../../components/motion/Scrub.jsx';
@@ -16,7 +16,7 @@ function CaseStudy({ project, next, total, copy }) {
 
   return (
     <article>
-      <PageTitle title={project.title} />
+      <PageMeta title={project.title} description={project.summary} />
 
       <header className={`container ${styles.header}`}>
         <h1 className={styles.title} data-enter>

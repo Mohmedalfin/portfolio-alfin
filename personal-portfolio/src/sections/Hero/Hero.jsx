@@ -8,12 +8,20 @@ import styles from './Hero.module.css';
 // The hero starts at the top of the page, so its scroll range does too.
 const range = { start: 'top top', end: 'bottom top' };
 
+// The portrait is sized by height in the stylesheet; this is the width that results.
+const portraitSizes = '(min-width: 1024px) 109vh, (min-width: 640px) 86vh, 72vh';
+
 export default function Hero({ profile }) {
   return (
     <section className={styles.hero}>
       <Scrub className={styles.photo} {...motion.scrub.heroPhoto} {...range}>
         <div className={styles.rise} data-enter>
-          <ResponsiveImage image={profile.portrait} priority className={styles.portrait} />
+          <ResponsiveImage
+            image={profile.portrait}
+            sizes={portraitSizes}
+            priority
+            className={styles.portrait}
+          />
         </div>
       </Scrub>
 

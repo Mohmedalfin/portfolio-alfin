@@ -1,13 +1,14 @@
 import { useRef } from 'react';
 import { useLoaderData, useSearchParams } from 'react-router';
 import FilterBar from '../../components/common/FilterBar.jsx';
-import PageTitle from '../../components/common/PageTitle.jsx';
+import PageMeta from '../../components/common/PageMeta.jsx';
 import ProjectList from '../../components/common/ProjectList.jsx';
 import ViewToggle from '../../components/common/ViewToggle.jsx';
 import { media } from '../../config/media.js';
 import { useMediaQuery } from '../../hooks/useMediaQuery.js';
 import { useStoredChoice } from '../../hooks/useStoredChoice.js';
 import { useSwapTransition } from '../../hooks/useSwapTransition.js';
+import TitleLines from '../../components/ui/TitleLines.jsx';
 import styles from './WorkPage.module.css';
 
 const VIEWS = ['list', 'grid'];
@@ -31,13 +32,9 @@ export default function WorkPage() {
 
   return (
     <div className={`container ${styles.page}`}>
-      <PageTitle title="Work" />
+      <PageMeta title={copy.headings.work} description={copy.meta.work} />
       <h1 className={styles.title} data-enter>
-        {copy.work.title.map((line) => (
-          <span key={line} className={styles.line}>
-            {line}{' '}
-          </span>
-        ))}
+        <TitleLines lines={copy.work.title} />
       </h1>
 
       <div className={styles.controls} data-enter>

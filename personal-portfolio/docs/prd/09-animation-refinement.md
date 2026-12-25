@@ -18,7 +18,7 @@
 Diuji 25 Desember 2026 di Chromium headless (render software, tanpa GPU).
 
 - [x] Tidak ada durasi atau easing mentah di komponen. Daftarnya di [`../motion/animation-table.md`](../motion/animation-table.md).
-- [x] Scroll 4 detik di Home tanpa frame >50 ms pada CPU 4× lebih lambat: frame terlama 33 ms di desktop dan ponsel.
+- [ ] Scroll 4 detik di Home tanpa frame >50 ms pada CPU 4× lebih lambat. Ponsel terpenuhi (≤34 ms). Desktop **tidak selalu**: pengulangan di Phase 10 menemukan 1–3 frame 60–100 ms pada sebagian run, pada build sebelum maupun sesudah Phase 10. Centang di Phase 09 berdasar satu run saja.
 - [x] Tidak ada properti layout (`top`, `left`, `width`, `height`) yang dianimasikan.
 - [x] Listener (451), tween (11), ScrollTrigger (8), dan timer (2) tetap pada navigasi ke-10, 20, dan 30.
 - [ ] Penilaian rasa gerak oleh pemilik (tidak bisa dinilai dari screenshot).

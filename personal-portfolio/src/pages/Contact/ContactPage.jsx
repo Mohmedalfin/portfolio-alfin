@@ -1,7 +1,8 @@
 import { useLoaderData } from 'react-router';
-import PageTitle from '../../components/common/PageTitle.jsx';
+import PageMeta from '../../components/common/PageMeta.jsx';
 import ContactDetails from '../../sections/ContactDetails/ContactDetails.jsx';
 import ContactForm from '../../sections/ContactForm/ContactForm.jsx';
+import TitleLines from '../../components/ui/TitleLines.jsx';
 import styles from './ContactPage.module.css';
 
 export default function ContactPage() {
@@ -11,16 +12,12 @@ export default function ContactPage() {
 
   return (
     <div className={styles.page}>
-      <PageTitle title={copy.headings.contact} />
+      <PageMeta title={copy.headings.contact} description={copy.meta.contact} />
 
       <div className={`container grid ${styles.layout}`}>
         <header className={styles.header}>
           <h1 className={styles.title} data-enter>
-            {labels.title.map((line) => (
-              <span key={line} className={styles.line}>
-                {line}{' '}
-              </span>
-            ))}
+            <TitleLines lines={labels.title} />
           </h1>
           <p className={styles.intro} data-enter>
             {labels.intro}

@@ -25,10 +25,6 @@
   font-size: min(var(--fs-display), 11vw);
 }
 
-.line {
-  display: block;
-}
-
 .intro {
   max-width: 45ch;
   margin-top: 2rem;

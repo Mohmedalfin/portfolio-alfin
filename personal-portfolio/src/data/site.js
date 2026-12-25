@@ -12,6 +12,13 @@ export const socials = [
 
 export const copy = {
   skipToContent: 'Skip to content',
+  // Page descriptions for search results and link previews. index.html repeats `home`.
+  meta: {
+    home: 'Portfolio of Muhammad Alfin Maulana, backend developer.',
+    work: 'Selected systems and products, filterable by category.',
+    about: 'Background, services, experience and skills.',
+    contact: 'Get in touch by email or through the form.',
+  },
   home: 'Home',
   menu: { toggle: 'Menu', title: 'Navigation', socials: 'Socials' },
   actions: { aboutMe: 'About me', allWork: 'All work', moreAbout: 'More about me', view: 'View' },
@@ -90,6 +97,7 @@ export const copy = {
   footer: { localTime: 'Local time', socials: 'Socials' },
   headings: {
     featured: 'Featured work',
+    work: 'Work',
     about: 'About',
     howIWork: 'How I work',
     contact: 'Contact',
@@ -97,6 +105,7 @@ export const copy = {
   },
   notFound: {
     title: 'Page not found',
+    code: 'Error 404',
     body: 'The page you are looking for does not exist.',
     back: 'Back to home',
   },

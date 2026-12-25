@@ -6,10 +6,6 @@
   font-size: var(--fs-display);
 }
 
-.line {
-  display: block;
-}
-
 .divider {
   display: flex;
   justify-content: flex-end;

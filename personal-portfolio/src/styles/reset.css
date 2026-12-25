@@ -15,7 +15,6 @@ html {
 }
 
 img,
-picture,
 video,
 canvas,
 svg {
@@ -25,6 +24,11 @@ svg {
 
 img {
   height: auto;
+}
+
+/* Only the image inside takes part in layout. */
+picture {
+  display: contents;
 }
 
 input,
