@@ -1,0 +1,21 @@
+.page {
+  padding-top: var(--space-section);
+}
+
+.title {
+  /* Small screens: keep it to the two authored lines. */
+  font-size: min(var(--fs-display), 10.5vw);
+}
+
+.line {
+  display: block;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-gap);
+  margin-block: clamp(2.5rem, 8vh, 5rem) 3rem;
+}

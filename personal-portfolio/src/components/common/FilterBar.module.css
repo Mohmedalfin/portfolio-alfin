@@ -1,0 +1,35 @@
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.option {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3.25rem;
+  padding-inline: 1.5rem;
+  border: var(--rule-width) solid var(--rule);
+  border-radius: 100vmax;
+  text-decoration: none;
+  transition:
+    background-color var(--dur-base) var(--ease-move),
+    color var(--dur-base) var(--ease-move),
+    border-color var(--dur-base) var(--ease-move);
+}
+
+.option:hover {
+  border-color: var(--ink);
+}
+
+.option[aria-current] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.count {
+  margin-left: 0.4em;
+  font-family: var(--font-mono);
+  font-size: 0.7em;
+}

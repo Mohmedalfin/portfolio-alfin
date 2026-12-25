@@ -28,4 +28,8 @@ export const motion = {
   fade: { y: 32, duration: 1.4, ease: 'expo.out', start: 'top 95%' },
   // Pixels per second; `turn` is how long a change of direction takes.
   marquee: { speed: 116, turn: 0.6 },
+  // Followers of the pointer over a project list. The badge arrives before the image.
+  preview: { follow: 0.55, badge: 0.3, appear: 0.4, slide: 0.6, ease: 'power3.out', slideEase: 'power2.inOut' },
+  // Replacing one set of results with another.
+  swap: { out: 0.25, in: 0.8, y: 40, ease: 'expo.out' },
 };

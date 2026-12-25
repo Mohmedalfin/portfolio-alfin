@@ -1,7 +1,7 @@
 // The only door to content. When a backend exists, change these functions and keep the shapes.
 import { about } from '../data/about.js';
 import { profile } from '../data/profile.js';
-import { projects } from '../data/projects.js';
+import { projectCategories, projects } from '../data/projects.js';
 import { copy, navigation, socials } from '../data/site.js';
 
 const sorted = () => [...projects].sort((a, b) => a.order - b.order);
@@ -19,6 +19,17 @@ export async function getAbout() {
 
 export async function getProjects() {
   return sorted().map(toSummary);
+}
+
+export async function getCategories() {
+  const names = new Set([...projectCategories, ...sorted().map((project) => project.category)]);
+  return [...names]
+    .map((name) => ({
+      name,
+      slug: name.toLowerCase().replaceAll(' ', '-'),
+      count: projects.filter((project) => project.category === name).length,
+    }))
+    .filter((category) => category.count > 0);
 }
 
 export async function getFeaturedProjects() {

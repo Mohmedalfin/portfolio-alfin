@@ -1,0 +1,48 @@
+.preview,
+.badge {
+  position: fixed;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.preview {
+  z-index: var(--z-preview);
+  width: clamp(10rem, 27.5vw, 25rem);
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+
+.strip {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.slide {
+  flex: 0 0 100%;
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.badge {
+  z-index: var(--z-cursor);
+  display: grid;
+  place-items: center;
+  width: 5rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--paper);
+  font-size: var(--fs-meta);
+}
+
+.large {
+  width: 8rem;
+  font-size: var(--fs-body);
+}

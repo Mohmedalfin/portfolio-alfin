@@ -48,8 +48,8 @@ Komponen dibuat sekali di phase pemiliknya, lalu dipakai ulang.
 | `Marquee`, `WordReveal`, `FadeIn`, `Scrub` | 03 | 05, 06 |
 | `ProjectList` dan kartu proyek (menggantikan `ProjectLinks`) | 03 | 04 |
 | `Footer`, `ContactCta`, `LocalTime` | 03 | 04, 06, 07 (varian ringkas) |
-| `FloatingPreview`, `CursorBadge` | 04 | Home otomatis ikut mendapatnya |
-| `FilterBar`, tampilan grid | 04 | – |
+| `ProjectPointer` (preview mengambang dan lencana cursor) | 04 | Home otomatis ikut mendapatnya |
+| `FilterBar`, `ViewToggle`, `useSwapTransition`, `useStoredChoice` | 04 | – |
 | `ProjectMeta`, `Gallery`, `NextProject` | 05 | – |
 | `ContactForm` | 07 | – |
 

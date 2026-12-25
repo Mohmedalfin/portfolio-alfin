@@ -5,8 +5,8 @@
 | 00 Planning & Preparation | Selesai, disetujui |
 | 01 Foundation | Selesai, disetujui |
 | 02 Navigation & Motion | Selesai, disetujui |
-| 03 Homepage | Selesai, menunggu persetujuan |
-| 04 Work | Belum |
+| 03 Homepage | Selesai, disetujui |
+| 04 Work | Selesai, menunggu persetujuan |
 | 05 Project Detail | Belum |
 | 06 About | Belum |
 | 07 Contact | Belum |
@@ -156,4 +156,41 @@
 - Foto 1284×1225 agak lunak di layar retina desktop (R13); berkas asli yang lebih besar akan memperbaikinya.
 - Halaman Work, About, dan Contact belum memakai footer (dipasang di phase masing-masing).
 - Kalimat di Home (judul, perkenalan, ajakan) masih contoh.
+- Firefox, Safari, dan perangkat fisik belum diuji.
+
+## Phase 04 — 25 Desember 2026
+
+**Dibuat**
+
+| Bagian | File |
+|---|---|
+| Interaksi daftar | `components/motion/ProjectPointer` |
+| Kontrol | `components/common/{FilterBar,ViewToggle}` |
+| Hook | `useSwapTransition`, `useStoredChoice` |
+
+**Diubah:** `WorkPage`, `ProjectList` (mode grid, kolom peran, preview), `App.jsx` (kategori dan footer), `services/content.js` (`getCategories`), `data/{projects,site}.js`, `config/motion.js`. Tanpa dependency baru.
+
+**Pengujian:** hasil ada di [PRD 04](../prd/04-work.md#kriteria-penerimaan). Tambahan:
+
+- Preview menyusul lebih lambat daripada lencana (100 ms setelah lompatan: sisa jarak 146 px dan 51 px).
+- Scroll dengan mouse diam: preview mengikuti baris yang kini ada di bawahnya.
+- Setelah 6 putaran (filter, ganti tampilan, pindah halaman): listener tetap 449, tween tetap 6.
+- Judul tetap dua baris dari lebar 320 px sampai desktop.
+- Uji Phase 02 dan 03 diulang dan lolos. JavaScript awal 165 KB gzip.
+
+**Bug yang ditemukan dan sudah diperbaiki**
+
+1. Kebocoran tween: `killTweensOf` tidak mematikan tween `gsap.quickTo`, sehingga menumpuk tiap ganti filter atau halaman.
+2. Judul menjadi tiga baris di ponsel.
+
+**Keputusan teknis**
+
+- Filter berupa tautan, jadi bisa dibuka di tab baru dan mengikuti back/forward.
+- Urutan kategori diatur di data; kategori baru otomatis ditambahkan di belakang.
+- Preview dan lencana dipasang di `body`, agar tidak terpengaruh transform induknya.
+- Pergantian tampilan list/grid memakai animasi yang sama dengan filter.
+
+**Sisa**
+
+- Halaman detail proyek masih kerangka (Phase 05).
 - Firefox, Safari, dan perangkat fisik belum diuji.

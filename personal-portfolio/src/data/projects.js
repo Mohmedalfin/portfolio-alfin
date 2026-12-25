@@ -13,6 +13,9 @@ import ledgerlySchema from '../assets/images/projects/ledgerly-schema.svg';
 import beaconCover from '../assets/images/projects/beacon-cover.svg';
 import beaconArchitecture from '../assets/images/projects/beacon-architecture.svg';
 
+// Order of the filters. A category that is not listed here is added after them.
+export const projectCategories = ['API', 'Web App', 'Infrastructure'];
+
 // Fictional projects with self-made diagrams. `beacon` is deliberately sparse to exercise empty fields.
 export const projects = [
   {

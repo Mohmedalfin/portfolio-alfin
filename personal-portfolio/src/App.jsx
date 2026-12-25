@@ -7,6 +7,7 @@ import NotFoundPage from './pages/NotFound/NotFoundPage.jsx';
 import RouteError from './pages/NotFound/RouteError.jsx';
 import {
   getAbout,
+  getCategories,
   getFeaturedProjects,
   getNextProject,
   getProject,
@@ -28,8 +29,8 @@ async function homeLoader() {
 }
 
 async function workLoader() {
-  const [site, projects] = await Promise.all([getSite(), getProjects()]);
-  return { ...site, projects };
+  const [site, projects, categories] = await Promise.all([getSite(), getProjects(), getCategories()]);
+  return { ...site, projects, categories };
 }
 
 async function projectLoader({ params }) {
@@ -69,6 +70,7 @@ const router = createBrowserRouter(
               path: 'work',
               loader: workLoader,
               lazy: lazyPage(pages.work),
+              handle: { footer: true },
             },
             {
               path: 'work/:slug',

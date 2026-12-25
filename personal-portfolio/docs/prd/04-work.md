@@ -23,9 +23,13 @@ Pergantian filter: item memudar .25s, isi diganti, masuk dari bawah; jumlah hasi
 
 ## Kriteria penerimaan
 
-- [ ] Semua proyek dirender dari data; menambah satu entri data langsung muncul.
-- [ ] URL dengan `?category=` menampilkan hasil yang benar; nilai tidak dikenal jatuh ke "Semua"; back bekerja.
-- [ ] Preview dan cursor tidak muncul di perangkat sentuh maupun reduced motion.
-- [ ] Preview hilang saat keluar daftar, saat scroll menjauh, dan saat pindah halaman.
-- [ ] Gambar preview dimuat sebelum hover pertama tanpa memperlambat muat awal.
-- [ ] Filter, pilihan tampilan, dan proyek bisa dipakai dengan keyboard.
+Hasil pengujian 25 Desember 2026, Chromium, build `preview`.
+
+- [x] Semua proyek dirender dari data; satu entri percobaan langsung muncul beserta kategori barunya.
+- [x] URL dengan `?category=` menampilkan hasil yang benar; nilai tidak dikenal jatuh ke "Semua"; back bekerja, juga saat animasi pergantian masih berjalan.
+- [x] Preview dan cursor tidak muncul di perangkat sentuh maupun reduced motion.
+- [x] Preview hilang saat keluar daftar, saat scroll menjauh, saat menu dibuka, dan saat pindah halaman.
+- [x] Gambar preview dimuat saat daftar mendekat: nol permintaan pada muat awal Home, semua sudah diminta sebelum hover pertama.
+- [x] Filter, pilihan tampilan, dan proyek bisa dipakai dengan keyboard.
+
+Belum dinilai: rasa gerak di mata manusia, Firefox, Safari, dan perangkat fisik.
