@@ -12,3 +12,8 @@
 .main[data-overlay-header] {
   padding-top: 0;
 }
+
+/* The page ends in its own dark block, which the footer bar continues. */
+.main[data-flush] {
+  padding-bottom: 0;
+}

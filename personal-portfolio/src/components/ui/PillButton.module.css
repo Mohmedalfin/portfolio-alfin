@@ -36,3 +36,22 @@
   font-family: var(--font-mono);
   font-size: 0.7em;
 }
+
+/* On a dark background the colours trade places. */
+.onInk {
+  border-color: var(--rule-on-ink);
+}
+
+.onInk:focus-visible {
+  border-color: var(--paper);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+@media (hover: hover) {
+  .onInk:hover {
+    border-color: var(--paper);
+    background: var(--paper);
+    color: var(--ink);
+  }
+}

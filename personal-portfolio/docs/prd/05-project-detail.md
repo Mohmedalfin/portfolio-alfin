@@ -24,9 +24,13 @@ Blok tanpa data tidak dirender. Parallax ringan hanya pada media (A6); judul dan
 
 ## Kriteria penerimaan
 
-- [ ] Kelima proyek dummy tampil dari satu komponen halaman tanpa percabangan per slug.
-- [ ] Proyek dengan data minimal tidak meninggalkan judul kosong atau celah.
-- [ ] Slug tidak dikenal menampilkan 404.
-- [ ] Pindah ke proyek berikutnya me-reset scroll, animasi, dan trigger.
-- [ ] Galeri tidak menimbulkan layout shift; gambar punya `alt` yang bermakna.
-- [ ] Blok kode bisa digulir horizontal di mobile tanpa melebarkan halaman.
+Diuji 25 Desember 2026 di Chromium.
+
+- [x] Kelima proyek dummy tampil dari satu komponen halaman tanpa percabangan per slug.
+- [x] Proyek dengan data minimal tidak meninggalkan judul kosong atau celah. Diuji juga dengan entri sementara yang hanya berisi field wajib: tersisa hero, gambar utama, dan proyek berikutnya.
+- [x] Slug tidak dikenal menampilkan 404.
+- [x] Pindah ke proyek berikutnya me-reset scroll, animasi, dan trigger. Setelah 20 kali pindah: listener 277, tween 10, trigger 9, tidak bertambah.
+- [x] Galeri tidak menimbulkan layout shift (CLS 0); semua gambar galeri punya `alt` yang bermakna.
+- [x] Blok kode bisa digulir horizontal di mobile (juga lewat keyboard) tanpa melebarkan halaman.
+
+**Belum dinilai:** rasa gerak parallax dan reveal, Firefox, Safari, dan perangkat fisik.

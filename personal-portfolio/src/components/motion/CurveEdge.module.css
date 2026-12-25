@@ -1,0 +1,12 @@
+/* The parent's own box is the scroll distance over which the curve flattens. */
+.curve {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.shape {
+  width: 100%;
+  height: var(--curve);
+  fill: var(--paper);
+}

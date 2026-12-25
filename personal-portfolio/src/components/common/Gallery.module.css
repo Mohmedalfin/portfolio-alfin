@@ -1,0 +1,13 @@
+.gallery {
+  display: grid;
+  gap: calc(var(--space-gap) * 2);
+  margin-top: var(--space-section);
+}
+
+.image {
+  width: 100%;
+}
+
+.caption {
+  margin-top: 0.75rem;
+}

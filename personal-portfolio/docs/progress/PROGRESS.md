@@ -6,8 +6,8 @@
 | 01 Foundation | Selesai, disetujui |
 | 02 Navigation & Motion | Selesai, disetujui |
 | 03 Homepage | Selesai, disetujui |
-| 04 Work | Selesai, menunggu persetujuan |
-| 05 Project Detail | Belum |
+| 04 Work | Selesai, disetujui |
+| 05 Project Detail | Selesai, menunggu persetujuan |
 | 06 About | Belum |
 | 07 Contact | Belum |
 | 08 Responsive & Accessibility | Belum |
@@ -193,4 +193,34 @@
 **Sisa**
 
 - Halaman detail proyek masih kerangka (Phase 05).
+- Firefox, Safari, dan perangkat fisik belum diuji.
+
+## Phase 05 — 25 Desember 2026
+
+**Dibuat**
+
+| Bagian | File |
+|---|---|
+| Blok studi kasus | `components/common/{LabelledSection,ProjectMeta,Gallery,NextProject}` |
+| Lengkung bersama | `components/motion/CurveEdge` |
+
+**Diubah:** `ProjectDetailPage` (template lengkap), `Footer` (varian `invite={false}`), `RootLayout`, `PillButton` (varian di latar gelap), `App.jsx`, `styles/tokens.css` (`--curve`), `data/{projects,site}.js`. Tanpa dependency baru.
+
+**Pengujian:** hasil ada di [PRD 05](../prd/05-project-detail.md#kriteria-penerimaan). Tambahan:
+
+- Reduced motion: tidak ada elemen yang bergerak atau tersembunyi.
+- Urutan Tab: tautan proyek, blok kode, proyek berikutnya, All work, sosial.
+- Uji Phase 02, 03, dan 04 diulang dan lolos. JavaScript awal 166 KB gzip; chunk halaman detail 1,6 KB.
+
+**Keputusan teknis**
+
+- Halaman detail berakhir dengan "Next project" sebagai pengganti ajakan kontak; footer hanya menampilkan baris penutup.
+- Isi diberi `key` slug, sehingga reveal dan trigger selalu mulai dari awal saat pindah proyek.
+- Gambar utama memakai cover dan tidak diulang di galeri.
+- Dokumentasi bisa memuat diagram dan contoh kode; caption gambar berasal dari data.
+
+**Sisa**
+
+- Semua teks studi kasus dan diagram masih contoh.
+- Gambar di "Next project" hanya mengintip sebagian; dengan diagram contoh yang terlihat hanya sebagian kotaknya. Dinilai lagi setelah ada gambar asli.
 - Firefox, Safari, dan perangkat fisik belum diuji.

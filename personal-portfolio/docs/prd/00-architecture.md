@@ -97,14 +97,14 @@ data/*.js  →  services/content.js  →  loader route  →  halaman  →  secti
 ### Bentuk data
 
 ```js
-Image      = { src, alt, width, height }
+Image      = { src, alt, width, height, caption? }
 Profile    = { name, role, headline, intro, location, timezone, availability,
                email, portrait: Image, preloaderWords: string[] }
 Project    = { slug, title, category, year, role, featured, order, summary, cover: Image,
                theme: { background },
                // hanya di detail
                overview, problem, responsibilities: string[], stack: string[],
-               documentation: [{ title, body, code? }], gallery: Image[],
+               documentation: [{ title, body, image?, code? }], gallery: Image[],
                outcomes: [{ value, label }], links: { live, repo } }   // null = disembunyikan
 Experience = { organization, role, start: 'YYYY-MM', end: 'YYYY-MM' | null, summary }
 Education  = { institution, program, start, end, summary }
@@ -150,7 +150,7 @@ Klik dengan Ctrl/Cmd/tengah dibiarkan normal. Klik selama transisi diabaikan. To
 
 Pemilik: `components/motion/MotionProvider.jsx` (fase, preloader, transisi, menu), `PageCurtain.jsx` (tampilan tirai), `hooks/useScrollManager.js` (Lenis dan kunci scroll), `hooks/useEntrance.js` (`[data-enter]`). Reveal dan efek scroll: `FadeIn`, `WordReveal`, `Scrub`, `Marquee`.
 
-Route menentukan tampilan layout lewat `handle`: `overlayHeader` (header terang di atas hero) dan `footer`.
+Route menentukan tampilan layout lewat `handle`: `overlayHeader` (header terang di atas hero) dan `footer` (`true` = lengkap, `'bar'` = hanya baris penutup).
 
 ### Urutan lapisan
 

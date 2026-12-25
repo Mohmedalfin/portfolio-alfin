@@ -37,12 +37,12 @@ export const projects = [
       {
         title: 'Event flow',
         body: 'Every change is stored first, then published, so a dropped connection loses nothing.',
-        code: 'POST /tickets/{id}/reply\n201 Created',
+        image: { src: relayArchitecture, alt: 'Relay architecture: client, API, queue and socket', width: 1600, height: 1000 },
+        code: 'curl -X POST https://example.com/api/tickets/42/reply -H "Content-Type: application/json" -d \'{"body":"On it"}\'\n201 Created',
       },
     ],
     gallery: [
-      { src: relayArchitecture, alt: 'Relay architecture diagram', width: 1600, height: 1000 },
-      { src: relaySchema, alt: 'Relay data model', width: 1600, height: 1000 },
+      { src: relaySchema, alt: 'Relay data model', width: 1600, height: 1000, caption: 'The main tables and the keys between them.' },
     ],
     outcomes: [
       { value: '< 1 s', label: 'from reply to screen' },
@@ -73,8 +73,8 @@ export const projects = [
       },
     ],
     gallery: [
-      { src: stocklineArchitecture, alt: 'Stockline architecture diagram', width: 1600, height: 1000 },
-      { src: stocklineSchema, alt: 'Stockline data model', width: 1600, height: 1000 },
+      { src: stocklineArchitecture, alt: 'Stockline architecture diagram', width: 1600, height: 1000, caption: 'How the parts talk to each other.' },
+      { src: stocklineSchema, alt: 'Stockline data model', width: 1600, height: 1000, caption: 'The main tables and the keys between them.' },
     ],
     outcomes: [
       { value: '3', label: 'channels kept in sync' },
@@ -104,8 +104,8 @@ export const projects = [
       },
     ],
     gallery: [
-      { src: queuewellArchitecture, alt: 'Queuewell architecture diagram', width: 1600, height: 1000 },
-      { src: queuewellSchema, alt: 'Queuewell data model', width: 1600, height: 1000 },
+      { src: queuewellArchitecture, alt: 'Queuewell architecture diagram', width: 1600, height: 1000, caption: 'How the parts talk to each other.' },
+      { src: queuewellSchema, alt: 'Queuewell data model', width: 1600, height: 1000, caption: 'The main tables and the keys between them.' },
     ],
     outcomes: [
       { value: '5', label: 'retries before parking' },
@@ -134,8 +134,8 @@ export const projects = [
       },
     ],
     gallery: [
-      { src: ledgerlyArchitecture, alt: 'Ledgerly architecture diagram', width: 1600, height: 1000 },
-      { src: ledgerlySchema, alt: 'Ledgerly data model', width: 1600, height: 1000 },
+      { src: ledgerlyArchitecture, alt: 'Ledgerly architecture diagram', width: 1600, height: 1000, caption: 'How the parts talk to each other.' },
+      { src: ledgerlySchema, alt: 'Ledgerly data model', width: 1600, height: 1000, caption: 'The main tables and the keys between them.' },
     ],
     outcomes: [
       { value: '1', label: 'place for every record' },
@@ -159,7 +159,7 @@ export const projects = [
     stack: ['Node.js', 'Docker'],
     documentation: [],
     gallery: [
-      { src: beaconArchitecture, alt: 'Beacon architecture diagram', width: 1600, height: 1000 },
+      { src: beaconArchitecture, alt: 'Beacon architecture diagram', width: 1600, height: 1000, caption: 'How the parts talk to each other.' },
     ],
     outcomes: [],
     links: { live: null, repo: null },

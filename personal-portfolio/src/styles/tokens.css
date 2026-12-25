@@ -28,6 +28,7 @@
   --space-gap: clamp(1rem, 2.5vw, 2rem);
   --container-max: 100rem;
   --header-height: 6rem;
+  --curve: 10vh;
   --rule-width: 1px;
 
   /* Motion used by CSS transitions (JavaScript values live in config/motion.js) */
@@ -48,4 +49,10 @@
   --z-menu: 30;
   --z-menu-toggle: 40;
   --z-curtain: 50;
+}
+
+@media (max-width: 639px) {
+  :root {
+    --curve: 7.5vh;
+  }
 }

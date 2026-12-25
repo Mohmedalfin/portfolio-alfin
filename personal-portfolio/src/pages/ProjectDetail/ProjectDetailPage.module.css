@@ -1,9 +1,105 @@
-.media {
+.header {
   display: grid;
-  gap: var(--space-gap);
-  margin-block: 2rem;
+  gap: 2rem;
+  padding-block: var(--space-section) 4rem;
 }
 
-.media img {
+.title {
+  font-size: var(--fs-display);
+  overflow-wrap: anywhere;
+}
+
+.summary {
+  max-width: 30ch;
+  margin-bottom: 2rem;
+  font-size: var(--fs-h2);
+  line-height: 1.2;
+}
+
+/* The cover stands on the project's own colour, edge to edge. */
+.lead {
+  display: grid;
+  justify-items: center;
+  overflow: hidden;
+  padding-block: clamp(3rem, 10vh, 7rem);
+}
+
+.cover {
+  width: min(40rem, 86vw);
+}
+
+.statement {
+  max-width: 34ch;
+  font-size: var(--fs-h2);
+  line-height: 1.25;
+}
+
+.ruled {
+  border-top: var(--rule-width) solid var(--rule);
+}
+
+.ruled li {
+  padding-block: 1.25rem;
+  border-bottom: var(--rule-width) solid var(--rule);
+}
+
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem var(--space-gap);
+  font-size: var(--fs-h2);
+}
+
+.documents {
+  display: grid;
+  gap: 4rem;
+}
+
+.document {
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.document p {
+  max-width: 60ch;
+}
+
+.heading {
+  font-size: 1.6em;
+}
+
+.diagram {
   width: 100%;
+}
+
+.code {
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 1.25rem 1.5rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  line-height: 1.8;
+}
+
+.outcomes {
+  display: grid;
+  gap: var(--space-gap);
+  grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+}
+
+/* The figure reads first, although its label comes first for screen readers. */
+.outcome {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  padding-top: 1.25rem;
+  border-top: var(--rule-width) solid var(--rule);
+}
+
+.value {
+  font-size: var(--fs-h1);
+  line-height: var(--lh-tight);
 }

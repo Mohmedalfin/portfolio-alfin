@@ -1,0 +1,70 @@
+.next {
+  --focus: var(--paper);
+  position: relative;
+  overflow: hidden;
+  margin-top: var(--space-section);
+  padding-top: var(--curve);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3rem;
+  padding-block: var(--space-section) 3rem;
+  text-align: center;
+}
+
+.link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  align-self: stretch;
+  gap: 1.5rem;
+  text-decoration: none;
+}
+
+.label {
+  color: var(--muted-on-ink);
+}
+
+.title {
+  font-size: var(--fs-display);
+  overflow-wrap: anywhere;
+}
+
+/* The thumbnail is cut off by the line it stands behind. */
+.peek {
+  display: flex;
+  justify-content: center;
+  align-self: stretch;
+  overflow: hidden;
+  height: clamp(6rem, 16vh, 10rem);
+  border-bottom: var(--rule-width) solid var(--rule-on-ink);
+}
+
+.thumb {
+  width: min(22rem, 70%);
+  /* A shallower crop than the square file, so its drawing reaches the part that shows. */
+  aspect-ratio: 16 / 10;
+  margin-top: 1.5rem;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.link:focus-visible .thumb {
+  transform: translateY(-2rem);
+}
+
+@media (hover: hover) {
+  .link:hover .thumb {
+    transform: translateY(-2rem);
+  }
+}

@@ -2,29 +2,12 @@
   --focus: var(--paper);
   position: relative;
   overflow: hidden;
-  padding-top: var(--curve);
   background: var(--ink);
   color: var(--paper);
-  --curve: 10vh;
 }
 
-@media (max-width: 639px) {
-  .footer {
-    --curve: 7.5vh;
-  }
-}
-
-/* The footer's own box is the scroll distance over which the curve flattens. */
-.curve {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.shape {
-  width: 100%;
-  height: var(--curve);
-  fill: var(--paper);
+.curved {
+  padding-top: var(--curve);
 }
 
 .bar {

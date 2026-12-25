@@ -36,8 +36,8 @@ async function workLoader() {
 async function projectLoader({ params }) {
   const project = await getProject(params.slug);
   if (!project) throw new Response('Project not found', { status: 404 });
-  const [site, next] = await Promise.all([getSite(), getNextProject(params.slug)]);
-  return { ...site, project, next };
+  const [site, next, all] = await Promise.all([getSite(), getNextProject(params.slug), getProjects()]);
+  return { ...site, project, next, total: all.length };
 }
 
 async function aboutLoader() {
@@ -76,6 +76,8 @@ const router = createBrowserRouter(
               path: 'work/:slug',
               loader: projectLoader,
               lazy: lazyPage(pages.project),
+              // The page ends with the next project, so the footer is only its closing bar.
+              handle: { footer: 'bar' },
             },
             {
               path: 'about',

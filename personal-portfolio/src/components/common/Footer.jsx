@@ -1,22 +1,15 @@
+import CurveEdge from '../motion/CurveEdge.jsx';
 import Magnetic from '../motion/Magnetic.jsx';
-import Scrub from '../motion/Scrub.jsx';
 import ContactCta from './ContactCta.jsx';
 import LocalTime from './LocalTime.jsx';
 import styles from './Footer.module.css';
 
-const FLAT = { scaleY: 0, transformOrigin: 'top' };
-const BULGED = { scaleY: 1, transformOrigin: 'top' };
-
-export default function Footer({ profile, socials, copy }) {
+/** `invite` adds the curved edge and the contact call to action above the closing bar. */
+export default function Footer({ profile, socials, copy, invite = true }) {
   return (
-    <footer className={styles.footer}>
-      {/* The page above bulges into the footer and flattens as the end comes into view. */}
-      <Scrub className={styles.curve} from={BULGED} to={FLAT} end="bottom bottom" aria-hidden="true">
-        <svg className={styles.shape} viewBox="0 0 100 10" preserveAspectRatio="none">
-          <path d="M0 0H100Q50 20 0 0Z" />
-        </svg>
-      </Scrub>
-      <ContactCta copy={copy.cta} email={profile.email} />
+    <footer className={`${styles.footer} ${invite ? styles.curved : ''}`}>
+      {invite && <CurveEdge />}
+      {invite && <ContactCta copy={copy.cta} email={profile.email} />}
       <div className={`container ${styles.bar}`}>
         <p>
           © {new Date().getFullYear()} {profile.shortName}

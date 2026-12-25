@@ -49,6 +49,9 @@ Komponen dibuat sekali di phase pemiliknya, lalu dipakai ulang.
 | `ProjectList` dan kartu proyek (menggantikan `ProjectLinks`) | 03 | 04 |
 | `Footer`, `ContactCta`, `LocalTime` | 03 | 04, 06, 07 (varian ringkas) |
 | `ProjectPointer` (preview mengambang dan lencana cursor) | 04 | Home otomatis ikut mendapatnya |
+| `LabelledSection` | 05 | 06 |
+| `ProjectMeta`, `Gallery`, `NextProject` | 05 | – |
+| `CurveEdge` (lengkung menuju blok gelap) | 05 (dipisah dari `Footer`) | Footer, Next project |
 | `FilterBar`, `ViewToggle`, `useSwapTransition`, `useStoredChoice` | 04 | – |
 | `ProjectMeta`, `Gallery`, `NextProject` | 05 | – |
 | `ContactForm` | 07 | – |

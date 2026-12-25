@@ -44,13 +44,20 @@ function Shell({ profile, navigation, socials, copy }) {
         inert={menuOpen}
         className={styles.main}
         data-overlay-header={handle.overlayHeader || undefined}
+        data-flush={handle.footer === 'bar' || undefined}
       >
         <Outlet />
       </main>
       {handle.footer && (
         <div inert={menuOpen}>
           {/* Remounted per page so its scroll positions are measured afresh. */}
-          <Footer key={pathname} profile={profile} socials={socials} copy={copy} />
+          <Footer
+            key={pathname}
+            profile={profile}
+            socials={socials}
+            copy={copy}
+            invite={handle.footer !== 'bar'}
+          />
         </div>
       )}
     </div>
