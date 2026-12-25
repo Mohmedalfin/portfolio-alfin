@@ -1,0 +1,37 @@
+.button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--paper);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  /* Keep the fill clipped to the circle while it is being transformed. */
+  isolation: isolate;
+}
+
+.large {
+  width: clamp(9rem, 12vw, 11rem);
+  aspect-ratio: 1;
+}
+
+.small {
+  width: clamp(3.5rem, 5.5vw, 5rem);
+  aspect-ratio: 1;
+}
+
+.fill {
+  position: absolute;
+  inset: -10%;
+  border-radius: 50%;
+  background: var(--accent-strong);
+  /* Out of sight until the first hover or focus. */
+  transform: translateY(101%);
+}
+
+.content {
+  position: relative;
+}

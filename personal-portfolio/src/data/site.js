@@ -12,6 +12,8 @@ export const socials = [
 
 export const copy = {
   skipToContent: 'Skip to content',
+  home: 'Home',
+  menu: { toggle: 'Menu', title: 'Navigation', socials: 'Socials' },
   headings: {
     work: 'Selected systems and products',
     featured: 'Featured work',

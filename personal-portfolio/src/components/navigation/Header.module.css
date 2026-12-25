@@ -1,0 +1,51 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-gap);
+  min-height: 6rem;
+}
+
+.name,
+.link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  text-decoration: none;
+}
+
+.list {
+  display: flex;
+  gap: var(--space-gap);
+}
+
+.link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: calc(50% - 3px);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentcolor;
+  transform: scale(0);
+  transition: transform var(--dur-fast) var(--ease-move);
+}
+
+.link:hover::after,
+.link:focus-visible::after,
+.link:global(.active)::after {
+  transform: scale(1);
+}
+
+/* The current page gives up its dot while another item is hovered. */
+.list:hover .link:global(.active):not(:hover)::after {
+  transform: scale(0);
+}
+
+@media (max-width: 639px) {
+  .nav {
+    display: none;
+  }
+}

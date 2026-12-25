@@ -9,7 +9,7 @@ Versi diperiksa di registry npm pada 25 Desember 2026.
 | `react`, `react-dom` | 19.3 | runtime | Ditentukan brief |
 | `react-router` | 8.5 | runtime | Routing, loader data, route lazy |
 | `gsap` | 3.15 | runtime | Timeline, ScrollTrigger. Lisensi standar gratis, bukan MIT |
-| `@gsap/react` | 2.1 | runtime | `useGSAP`: cleanup animasi otomatis |
+| `@gsap/react` | 2.1 | runtime | `useGSAP` untuk animasi scroll. **Dipasang di Phase 03**, saat pertama dibutuhkan |
 | `lenis` | 1.3 | runtime | Smooth scroll di atas scroll native (MIT) |
 | `vite`, `@vitejs/plugin-react` | 8.4 / 6.4 | dev | Ditentukan brief |
 | `eslint`, `@eslint/js`, `eslint-plugin-react-hooks`, `globals` | 10 / 10 / 7 / 17 | dev | Pemeriksaan error |
@@ -133,7 +133,7 @@ Referensi menunjukkan risiko konflik dan kebocoran ([05](../research/05-technica
 2. **Kunci scroll berpemilik**: preloader, menu, dan transisi mengunci dengan nama masing-masing; scroll dibuka bila tidak ada pemilik tersisa.
 3. **Satu loop frame**: `gsap.ticker` menggerakkan Lenis, dan Lenis memanggil `ScrollTrigger.update`.
 4. **Entrance menunggu tirai**: komponen memulai reveal hanya saat fase `idle`.
-5. **Cleanup wajib**: animasi di dalam `useGSAP`, listener dengan `AbortController`, timer dibersihkan. Harus aman di React StrictMode.
+5. **Cleanup wajib**: tween dan trigger dimatikan atau di-`revert` (`useGSAP` untuk animasi scroll), listener dengan `AbortController`, timer dibersihkan. Harus aman di React StrictMode.
 6. **Satu pemilik per properti**: jangan memakai CSS transition dan GSAP pada `transform` elemen yang sama.
 7. **Konten tetap terlihat bila animasi mati**: keadaan awal tersembunyi diset oleh JavaScript, bukan CSS.
 8. **Gerak pointer tanpa re-render**: `gsap.quickTo`, bukan React state.
@@ -141,12 +141,14 @@ Referensi menunjukkan risiko konflik dan kebocoran ([05](../research/05-technica
 Urutan transisi halaman:
 
 ```
-klik TransitionLink → kunci scroll → tirai menutup + chunk/data dimuat paralel
-→ navigate → scroll ke atas → ScrollTrigger.refresh → tirai membuka
-→ fokus ke <h1> → entrance → buka kunci
+klik TransitionLink → kunci scroll → tirai menutup, chunk halaman dimuat paralel
+→ navigate → scroll ke atas (ScrollRestoration) → ScrollTrigger.refresh
+→ tirai membuka bersama entrance → buka kunci → fokus ke <h1>
 ```
 
-Klik dengan Ctrl/Cmd/tengah dibiarkan normal. Klik selama transisi diabaikan. Tombol back/forward berganti tanpa tirai.
+Klik dengan Ctrl/Cmd/tengah dibiarkan normal. Klik selama transisi diabaikan. Tombol back/forward berganti tanpa tirai; bila ditekan selagi tirai menutup, pilihan pengunjung yang dipakai.
+
+Pemilik: `components/motion/MotionProvider.jsx` (fase, preloader, transisi, menu), `PageCurtain.jsx` (tampilan tirai), `hooks/useScrollManager.js` (Lenis dan kunci scroll), `hooks/useEntrance.js` (`[data-enter]`).
 
 ### Urutan lapisan
 

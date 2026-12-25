@@ -1,5 +1,6 @@
 import { createBrowserRouter } from 'react-router';
 import { RouterProvider } from 'react-router/dom';
+import { pages } from './config/pages.js';
 import RootLayout from './layouts/RootLayout.jsx';
 import HomePage from './pages/Home/HomePage.jsx';
 import NotFoundPage from './pages/NotFound/NotFoundPage.jsx';
@@ -56,22 +57,22 @@ const router = createBrowserRouter(
             {
               path: 'work',
               loader: workLoader,
-              lazy: lazyPage(() => import('./pages/Work/WorkPage.jsx')),
+              lazy: lazyPage(pages.work),
             },
             {
               path: 'work/:slug',
               loader: projectLoader,
-              lazy: lazyPage(() => import('./pages/ProjectDetail/ProjectDetailPage.jsx')),
+              lazy: lazyPage(pages.project),
             },
             {
               path: 'about',
               loader: aboutLoader,
-              lazy: lazyPage(() => import('./pages/About/AboutPage.jsx')),
+              lazy: lazyPage(pages.about),
             },
             {
               path: 'contact',
               loader: getSite,
-              lazy: lazyPage(() => import('./pages/Contact/ContactPage.jsx')),
+              lazy: lazyPage(pages.contact),
             },
             { path: '*', Component: NotFoundPage },
           ],

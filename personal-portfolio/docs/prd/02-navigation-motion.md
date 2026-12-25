@@ -29,15 +29,19 @@ Tirai hanya menganimasikan `transform` (referensi memakai `top`/`height` sehingg
 
 ## Kriteria penerimaan
 
-- [ ] Menu bisa dibuka, dijelajahi, dan ditutup hanya dengan keyboard.
-- [ ] Tab tidak pernah mencapai elemen yang tidak terlihat.
-- [ ] Preloader tampil sekali per sesi dan bisa dilewati; tidak tampil saat reduced motion.
-- [ ] CLS ≤0.1 selama preloader dan transisi.
-- [ ] Setelah transisi: scroll di atas, fokus di `<h1>`, judul dokumen berubah.
-- [ ] Back/forward, klik cepat beruntun, dan Ctrl+klik tidak membuat tirai macet.
-- [ ] Setelah 10 kali pindah halaman, jumlah listener, tween global, dan ScrollTrigger tidak bertambah.
-- [ ] Menu, preloader, dan transisi tidak meninggalkan scroll terkunci.
-- [ ] JavaScript awal ≤180 KB gzip.
+Hasil pengujian 25 Desember 2026, Chromium, build `preview`.
+
+- [x] Menu bisa dibuka, dijelajahi, dan ditutup hanya dengan keyboard.
+- [x] Tab tidak pernah mencapai elemen yang tidak terlihat.
+- [x] Preloader tampil sekali per sesi dan bisa dilewati; tidak tampil saat reduced motion. Terukur 1,18–1,19s di Home, 0,97s di halaman lain.
+- [x] CLS ≤0.1 (terukur ≤0,002).
+- [x] Setelah transisi: scroll di atas, fokus di `<h1>`, judul dokumen berubah. Durasi tirai terukur 0,88–0,90s; 0,15s saat reduced motion.
+- [x] Back/forward, klik cepat beruntun, dan Ctrl+klik tidak membuat tirai macet.
+- [x] Setelah 40 kali pindah halaman: listener tetap 245, tween global tetap 1, node DOM 220–225; heap naik 6,5 → 7,1 MB.
+- [x] Menu, preloader, dan transisi tidak meninggalkan scroll terkunci.
+- [x] JavaScript awal ≤180 KB gzip (160 KB).
+
+Belum dinilai: rasa gerak di mata manusia, Firefox, Safari, dan perangkat fisik.
 
 ## Risiko
 

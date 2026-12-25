@@ -8,7 +8,7 @@ export default function WorkPage() {
   return (
     <div className="container section">
       <PageTitle title="Work" />
-      <h1>{copy.headings.work}</h1>
+      <h1 data-enter>{copy.headings.work}</h1>
       <ProjectLinks projects={projects} />
     </div>
   );

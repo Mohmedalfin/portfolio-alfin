@@ -1,5 +1,6 @@
-import { Link, useRouteLoaderData } from 'react-router';
+import { useRouteLoaderData } from 'react-router';
 import PageTitle from '../../components/common/PageTitle.jsx';
+import RoundButton from '../../components/ui/RoundButton.jsx';
 import { paths } from '../../config/routes.js';
 
 export default function NotFoundPage() {
@@ -8,9 +9,11 @@ export default function NotFoundPage() {
   return (
     <div className="container section">
       <PageTitle title={notFound.title} />
-      <h1>{notFound.title}</h1>
-      <p>{notFound.body}</p>
-      <Link to={paths.home}>{notFound.back}</Link>
+      <h1 data-enter>{notFound.title}</h1>
+      <p data-enter>{notFound.body}</p>
+      <div data-enter>
+        <RoundButton to={paths.home}>{notFound.back}</RoundButton>
+      </div>
     </div>
   );
 }

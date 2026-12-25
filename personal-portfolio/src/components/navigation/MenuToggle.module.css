@@ -1,0 +1,69 @@
+.floating {
+  position: fixed;
+  top: 1rem;
+  right: calc(var(--space-gutter) / 2 + var(--scrollbar-gap, 0px));
+  z-index: var(--z-menu-toggle);
+  visibility: hidden;
+  transform: scale(0);
+  transition:
+    transform var(--dur-base) var(--ease-pop),
+    visibility 0s linear var(--dur-base);
+}
+
+.floating[data-visible='true'] {
+  visibility: visible;
+  transform: scale(1);
+  transition:
+    transform var(--dur-base) var(--ease-pop),
+    visibility 0s;
+}
+
+.toggle {
+  background: var(--ink);
+}
+
+.toggle[aria-expanded='true'] {
+  background: var(--accent);
+}
+
+.bars {
+  display: block;
+  width: 1.5rem;
+  height: 0.5rem;
+  position: relative;
+}
+
+.bars::before,
+.bars::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: var(--rule-width);
+  background: currentcolor;
+  transition: transform var(--dur-fast) var(--ease-move);
+}
+
+.bars::before {
+  top: 0;
+}
+
+.bars::after {
+  bottom: 0;
+}
+
+.toggle[aria-expanded='true'] .bars::before {
+  transform: translateY(0.22rem) rotate(45deg);
+}
+
+.toggle[aria-expanded='true'] .bars::after {
+  transform: translateY(-0.22rem) rotate(-45deg);
+}
+
+@media (max-width: 639px) {
+  .floating,
+  .floating[data-visible='true'] {
+    visibility: visible;
+    transform: scale(1);
+  }
+}

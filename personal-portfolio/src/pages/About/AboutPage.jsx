@@ -7,9 +7,9 @@ export default function AboutPage() {
   return (
     <div className="container section">
       <PageTitle title="About" />
-      <h1>{copy.headings.about}</h1>
+      <h1 data-enter>{copy.headings.about}</h1>
       {about.story.map((paragraph) => (
-        <p key={paragraph}>{paragraph}</p>
+        <p key={paragraph} data-enter>{paragraph}</p>
       ))}
       <h2>{copy.headings.experience}</h2>
       <ul>

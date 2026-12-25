@@ -11,11 +11,13 @@ export default function HomePage() {
     <>
       <PageTitle />
       <div className={styles.intro}>
-        <div className="container">
+        <div className="container" data-enter>
           <h1>{profile.name}</h1>
           <p>{profile.role}</p>
         </div>
-        <ResponsiveImage image={profile.portrait} priority className={styles.portrait} />
+        <div data-enter>
+          <ResponsiveImage image={profile.portrait} priority className={styles.portrait} />
+        </div>
       </div>
       <section className="container section">
         <h2>{copy.headings.featured}</h2>

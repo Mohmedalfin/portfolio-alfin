@@ -3,8 +3,8 @@
 | Phase | Status |
 |---|---|
 | 00 Planning & Preparation | Selesai, disetujui |
-| 01 Foundation | Selesai, menunggu persetujuan |
-| 02 Navigation & Motion | Belum |
+| 01 Foundation | Selesai, disetujui |
+| 02 Navigation & Motion | Selesai, menunggu persetujuan |
 | 03 Homepage | Belum |
 | 04 Work | Belum |
 | 05 Project Detail | Belum |
@@ -73,3 +73,44 @@
 - `useReducedMotion` belum dipakai sampai Phase 02.
 - Fokus belum dipindah ke `<h1>` setelah pindah halaman (Phase 02).
 - Belum diuji di Firefox, Safari, atau perangkat fisik.
+
+## Phase 02 — 25 Desember 2026
+
+**Dibuat**
+
+| Bagian | File |
+|---|---|
+| Orkestrasi gerak | `components/motion/{MotionProvider,PageCurtain,TransitionLink,Magnetic}` |
+| Navigasi | `components/navigation/{Header,MenuToggle,MenuOverlay}` |
+| Komponen | `components/ui/RoundButton` |
+| Hook | `useMotion`, `useScrollManager`, `useScrolledPast`, `useEntrance` |
+| Lain | `animations/gsap.js`, `config/{motion,pages}.js`, `utils/{focusHeading,introSession,pageName}.js` |
+
+**Diubah:** `index.html` (warna preloader sebelum JavaScript tiba), `RootLayout`, `App.jsx`, halaman kerangka (tautan transisi dan `data-enter`), `tokens.css`, `base.css`, `data/site.js`. Dependency baru: `gsap`, `lenis`.
+
+**Pengujian:** hasil ada di [PRD 02](../prd/02-navigation-motion.md#kriteria-penerimaan). Tambahan:
+
+- Sentuh 390×844: tanpa smooth scroll, tombol menu selalu tampil, ketukan di atas tombol tersembunyi hanya melewati preloader.
+- Preferensi reduced motion diubah saat halaman terbuka: smooth scroll mati lalu hidup lagi.
+- CPU diperlambat 4×: p95 frame 16,8 ms; satu frame terpanjang 83 ms saat transisi, 33 ms saat menu dibuka.
+
+**Bug yang ditemukan saat pengujian dan sudah diperbaiki**
+
+1. Back tepat saat halaman diganti menahan tirai sampai batas 8 detik.
+2. Fill `RoundButton` tidak pernah terlihat (GSAP menumpuk geseran CSS).
+3. Tombol menu berada setelah seluruh konten dalam urutan Tab.
+4. Reduced motion: fokus tidak masuk ke menu.
+5. Ketukan untuk melewati preloader bisa tembus ke tautan di bawahnya (dicegah, ditemukan saat membaca kode).
+
+**Keputusan teknis**
+
+- Menu memakai transisi CSS; tirai, magnetik, dan entrance memakai GSAP.
+- Entrance hanya diputar setelah tirai, tidak pada back/forward atau muat ulang.
+- Kunci scroll memberi ruang pengganti scrollbar agar layout tidak bergeser.
+- `@gsap/react` ditunda ke Phase 03.
+
+**Sisa**
+
+- `RoundButton` baru dipakai di 404 dan tombol menu; pemakaian utamanya di Phase 03.
+- Header di atas hero gelap belum diberi warna terang (Phase 03).
+- Rasa gerak perlu dinilai pemilik; Firefox, Safari, dan perangkat fisik belum diuji.
