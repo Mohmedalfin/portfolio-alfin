@@ -1,5 +1,7 @@
 # 07 — Arah Desain Portofolio Anda
 
+> **Catatan Phase 00:** sebagian rekomendasi di dokumen ini sudah digantikan oleh brief frontend. Acuan yang berlaku: [PRD induk](../prd/00-master.md#arah-desain).
+
 Seluruh isi dokumen ini adalah **rekomendasi [R]**, kecuali bagian kondisi saat ini.
 
 ## Kondisi portofolio sekarang

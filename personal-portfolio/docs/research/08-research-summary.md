@@ -1,5 +1,7 @@
 # 08 — Ringkasan Riset
 
+> **Catatan Phase 00:** sebagian rekomendasi di dokumen ini sudah digantikan oleh brief frontend. Acuan yang berlaku: [PRD induk](../prd/00-master.md#arah-desain).
+
 ## Temuan utama
 
 1. **Kekuatan referensi adalah disiplin:** satu font, satu weight, satu aksen, garis 1 px, motif lingkaran, satu keluarga easing. → [02](02-design-system.md)
