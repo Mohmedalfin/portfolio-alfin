@@ -14,13 +14,13 @@ export function useSwapTransition(ref, value) {
 
   useLayoutEffect(() => {
     const element = ref.current;
-    const { out, in: duration, y, ease } = motion.swap;
+    const { out, outEase, in: duration, y, ease } = motion.swap;
 
     if (value !== current) {
       const leave = gsap.to(element, {
         opacity: 0,
         duration: out,
-        ease: 'power1.in',
+        ease: outEase,
         overwrite: true,
         onComplete: () => setShown(value),
       });

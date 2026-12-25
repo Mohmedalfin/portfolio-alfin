@@ -2,11 +2,8 @@ import Marquee from '../../components/motion/Marquee.jsx';
 import Scrub from '../../components/motion/Scrub.jsx';
 import LocalTime from '../../components/common/LocalTime.jsx';
 import ResponsiveImage from '../../components/common/ResponsiveImage.jsx';
+import { motion } from '../../config/motion.js';
 import styles from './Hero.module.css';
-
-const LAG = { from: { yPercent: 0 }, to: { yPercent: 18 } };
-const RISE = { from: { y: 0 }, to: { y: -80 } };
-const TURN = { from: { rotate: 0 }, to: { rotate: 90 } };
 
 // The hero starts at the top of the page, so its scroll range does too.
 const range = { start: 'top top', end: 'bottom top' };
@@ -14,7 +11,7 @@ const range = { start: 'top top', end: 'bottom top' };
 export default function Hero({ profile }) {
   return (
     <section className={styles.hero}>
-      <Scrub className={styles.photo} {...LAG} {...range}>
+      <Scrub className={styles.photo} {...motion.scrub.heroPhoto} {...range}>
         <div className={styles.rise} data-enter>
           <ResponsiveImage image={profile.portrait} priority className={styles.portrait} />
         </div>
@@ -26,9 +23,9 @@ export default function Hero({ profile }) {
         <span className={styles.availability}>{profile.availability}</span>
       </p>
 
-      <Scrub className={styles.role} {...RISE} {...range}>
+      <Scrub className={styles.role} {...motion.scrub.heroRole} {...range}>
         <div data-enter>
-          <Scrub className={styles.arrow} {...TURN} {...range} aria-hidden="true">
+          <Scrub className={styles.arrow} {...motion.scrub.heroArrow} {...range} aria-hidden="true">
             <svg viewBox="0 0 24 24">
               <path d="M5 5l14 14M19 8v11H8" />
             </svg>

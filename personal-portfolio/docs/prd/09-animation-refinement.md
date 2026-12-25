@@ -15,8 +15,18 @@
 
 ## Kriteria penerimaan
 
-- [ ] Tidak ada durasi atau easing mentah di komponen.
-- [ ] Scroll 4 detik di Home tanpa frame >50 ms pada CPU 4× lebih lambat.
-- [ ] Tidak ada properti layout (`top`, `left`, `width`, `height`) yang dianimasikan, atau pengecualiannya dicatat beserta alasan.
-- [ ] Listener, tween, ScrollTrigger, dan timer stabil setelah 20 kali pindah halaman.
+Diuji 25 Desember 2026 di Chromium headless (render software, tanpa GPU).
+
+- [x] Tidak ada durasi atau easing mentah di komponen. Daftarnya di [`../motion/animation-table.md`](../motion/animation-table.md).
+- [x] Scroll 4 detik di Home tanpa frame >50 ms pada CPU 4× lebih lambat: frame terlama 33 ms di desktop dan ponsel.
+- [x] Tidak ada properti layout (`top`, `left`, `width`, `height`) yang dianimasikan.
+- [x] Listener (451), tween (11), ScrollTrigger (8), dan timer (2) tetap pada navigasi ke-10, 20, dan 30.
 - [ ] Penilaian rasa gerak oleh pemilik (tidak bisa dinilai dari screenshot).
+
+## Hasil
+
+- **60 Hz dan frekuensi tinggi:** pada ±60 dan ±170 frame per detik, kecepatan marquee sama (117 px/s) dan preview mencapai 90% jarak dalam 115–125 ms. Nilai animasi tidak perlu diubah.
+- **Sinkronisasi scroll:** posisi ScrollTrigger tepat setelah muat, resize, filter, dan setelah gambar lazy termuat.
+- **Interupsi:** hover cepat, resize saat menu atau transisi, back/forward beruntun, dan halaman dibekukan di tengah transisi atau intro tidak meninggalkan tirai, kunci scroll, atau elemen tersembunyi.
+- **Transisi pada CPU 4×:** masih ada frame >50 ms saat tirai bergerak. Dalam 15 transisi, jumlahnya turun dari 17–29 menjadi 11–13 setelah tirai menunggu dua frame; frame terlama tetap 133–167 ms.
+- **Identitas:** tidak ada gradient, glow, glassmorphism, atau card membulat; bentuk bulat hanya pada tombol, lencana, dan titik. Kata preloader, baris status, dan teks berasal dari data proyek ini.

@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import { gsap, useGSAP } from '../../animations/gsap.js';
+import { motion } from '../../config/motion.js';
 import { useReducedMotion } from '../../hooks/useReducedMotion.js';
 
 /**
@@ -16,7 +17,7 @@ export default function Scrub({ from, to, start = 'top bottom', end = 'bottom to
       // The wrapper stays still so the trigger does not measure its own movement.
       gsap.fromTo(ref.current.firstElementChild, from, {
         ...to,
-        ease: 'none',
+        ease: motion.scrub.ease,
         scrollTrigger: { trigger: ref.current, start, end, scrub: true, invalidateOnRefresh: true },
       });
     },

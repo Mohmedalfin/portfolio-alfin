@@ -6,9 +6,8 @@ import PageTitle from '../../components/common/PageTitle.jsx';
 import ProjectMeta from '../../components/common/ProjectMeta.jsx';
 import ResponsiveImage from '../../components/common/ResponsiveImage.jsx';
 import Scrub from '../../components/motion/Scrub.jsx';
+import { motion } from '../../config/motion.js';
 import styles from './ProjectDetailPage.module.css';
-
-const DRIFT = { from: { y: -40 }, to: { y: 40 } };
 
 /** One template for every project. A block without data is not rendered. */
 function CaseStudy({ project, next, total, copy }) {
@@ -32,7 +31,7 @@ function CaseStudy({ project, next, total, copy }) {
       </header>
 
       <div className={styles.lead} style={{ background: project.theme.background }} data-enter>
-        <Scrub {...DRIFT}>
+        <Scrub {...motion.scrub.cover}>
           <ResponsiveImage image={project.cover} priority className={styles.cover} />
         </Scrub>
       </div>

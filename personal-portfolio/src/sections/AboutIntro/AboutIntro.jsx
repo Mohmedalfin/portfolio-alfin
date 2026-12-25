@@ -1,9 +1,7 @@
 import ResponsiveImage from '../../components/common/ResponsiveImage.jsx';
 import Scrub from '../../components/motion/Scrub.jsx';
+import { motion } from '../../config/motion.js';
 import styles from './AboutIntro.module.css';
-
-// The photograph is a little larger than its frame, so it can drift without showing an edge.
-const DRIFT = { from: { yPercent: -5, scale: 1.12 }, to: { yPercent: 5, scale: 1.12 } };
 
 export default function AboutIntro({ text, facts, photo }) {
   return (
@@ -20,7 +18,7 @@ export default function AboutIntro({ text, facts, photo }) {
         </dl>
       </div>
       <div className={styles.photo} data-enter>
-        <Scrub className={styles.frame} {...DRIFT}>
+        <Scrub className={styles.frame} {...motion.scrub.photo}>
           <ResponsiveImage image={photo} priority className={styles.image} />
         </Scrub>
       </div>

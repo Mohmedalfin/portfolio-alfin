@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from 'react';
-import { gsap } from '../animations/gsap.js';
+import { gsap, ScrollTrigger } from '../animations/gsap.js';
 import { motion } from '../config/motion.js';
 import { useReducedMotion } from './useReducedMotion.js';
 
@@ -29,6 +29,9 @@ export function useEntrance(scopeRef, covered, pageKey) {
         ease,
         overwrite: true,
         clearProps: 'transform,opacity',
+        // Positions were measured while these sat low, so measure again once they have settled.
+        // `true` waits for any scrolling to stop first.
+        onComplete: () => ScrollTrigger.refresh(true),
       });
     }
   }, [scopeRef, covered, pageKey, reducedMotion]);

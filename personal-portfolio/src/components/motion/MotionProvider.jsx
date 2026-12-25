@@ -12,6 +12,9 @@ import PageCurtain from './PageCurtain.jsx';
 
 const prefersReducedMotion = () => window.matchMedia(media.reducedMotion).matches;
 
+// Resolves once a frame has been painted with everything scheduled before the call.
+const nextPaint = () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+
 /**
  * The one owner of app-wide motion state: intro, page transitions, menu and scroll lock.
  * `phase` is preloading, idle, menu or transitioning; `covered` is true while the curtain hides the page.
@@ -93,10 +96,6 @@ export default function MotionProvider({ introWords, getPageName, children }) {
     focusHeading();
   }, [key, menuOpen]);
 
-  useEffect(() => {
-    document.fonts.ready.then(() => ScrollTrigger.refresh());
-  }, []);
-
   const closeMenu = useCallback(({ restoreFocus = false } = {}) => {
     setMenuOpen(false);
     if (restoreFocus) toggleRef.current?.focus({ preventScroll: true });
@@ -142,6 +141,8 @@ export default function MotionProvider({ introWords, getPageName, children }) {
       lock('transition'); // re-measure the scrollbar on the new page
       ScrollTrigger.refresh();
       setCovered(false);
+      // Let the new page set up its reveals before the curtain starts to move.
+      if (!fade) await nextPaint();
       await curtain.current.reveal({ fade });
 
       unlock('transition');

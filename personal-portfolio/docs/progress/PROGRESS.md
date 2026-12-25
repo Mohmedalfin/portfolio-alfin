@@ -10,8 +10,8 @@
 | 05 Project Detail | Selesai, disetujui |
 | 06 About | Selesai, disetujui |
 | 07 Contact | Selesai, disetujui |
-| 08 Responsive & Accessibility | Selesai, menunggu persetujuan |
-| 09 Animation Refinement | Belum |
+| 08 Responsive & Accessibility | Selesai, disetujui |
+| 09 Animation Refinement | Selesai, menunggu persetujuan |
 | 10 Audit & Production | Belum |
 
 ## Phase 00 — 25 Desember 2026
@@ -319,3 +319,25 @@
 
 - Firefox, Safari, perangkat fisik, dan pembaca layar menunggu uji pemilik.
 - Durasi transisi halaman (0,88–0,95 detik) ditinjau di Phase 09.
+
+## Phase 09 — 25 Desember 2026
+
+**Dibuat:** `docs/motion/animation-table.md`.
+
+**Diubah:** `config/motion.js` (semua nilai parallax, easing keluar, dan label tirai pindah ke sini), `Scrub`, `Hero`, `AboutIntro`, `ProjectDetailPage`, `useSwapTransition`, `PageCurtain`, `useEntrance`, `MotionProvider`. Tanpa dependency baru.
+
+**Pengujian:** hasil ada di [PRD 09](../prd/09-animation-refinement.md#kriteria-penerimaan). Uji phase sebelumnya diulang dan lolos.
+
+**Bug yang ditemukan dan sudah diperbaiki**
+
+1. Setelah pindah halaman, posisi animasi berbasis scroll meleset sampai 60 px karena diukur saat elemen belum selesai naik.
+2. Transisi halaman 0,88–0,95 detik, melewati batas 0,9 detik; sekarang 0,85–0,9 detik setelah berkas halaman termuat.
+
+**Keputusan**
+
+- Tirai menunggu dua frame sebelum membuka agar halaman baru sempat disiapkan; jeda diam di balik tirai dipendekkan dari 0,1 ke 0,03 detik sebagai gantinya.
+
+**Sisa**
+
+- Rasa gerak menunggu penilaian pemilik (daftar di `docs/testing/manual-checklist.md`).
+- Frame rate di perangkat nyata, terutama ponsel lama, belum diukur.

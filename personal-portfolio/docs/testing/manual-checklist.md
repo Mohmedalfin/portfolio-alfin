@@ -44,3 +44,14 @@ Ponsel pada Wi-Fi yang sama membuka alamat `Network` yang tampil di terminal.
 
 - [ ] Selesaikan langkah 5, 6, dan 8 hanya dengan keyboard.
 - [ ] Dengarkan satu putaran dengan pembaca layar (VoiceOver, TalkBack, atau NVDA): judul halaman terbaca setelah pindah, error form diumumkan.
+
+## Penilaian rasa gerak (Phase 09)
+
+Nilai dengan mouse dan di ponsel; tulis yang terasa terlalu cepat, lambat, atau berlebihan.
+
+- [ ] Layar pembuka: tidak terasa menghambat.
+- [ ] Pindah halaman (Home, Work, About, Contact): tirai mulus, nama tujuan sempat terbaca.
+- [ ] Scroll Home: parallax foto, marquee, dan lengkung footer halus.
+- [ ] Tombol magnetik: tarikan dan pantulannya pas.
+- [ ] Preview proyek di Work: mengikuti pointer tanpa terasa tertinggal.
+- [ ] Menu: buka dan tutup terasa satu keluarga dengan transisi halaman.

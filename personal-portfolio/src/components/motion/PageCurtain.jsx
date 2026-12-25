@@ -42,7 +42,7 @@ export default function PageCurtain({ ref, initiallyCovered }) {
     return {
       cover({ label, fade }) {
         setLabel(label);
-        const { cover, coverEase, hold, reducedFade } = motion.transition;
+        const { cover, coverEase, hold, labelIn, reducedFade } = motion.transition;
         return run((tl) => {
           tl.set(rootRef.current, { visibility: 'visible' });
           if (fade) {
@@ -53,7 +53,12 @@ export default function PageCurtain({ ref, initiallyCovered }) {
           tl.fromTo(rootRef.current, { yPercent: 110 }, { yPercent: 0, duration: cover, ease: coverEase })
             .fromTo(topRef.current, { scaleY: 1 }, { scaleY: 0, duration: cover, ease: coverEase }, 0)
             .set(bottomRef.current, { scaleY: 1 })
-            .fromTo(labelRef.current, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: hold * 2 }, cover - hold)
+            .fromTo(
+              labelRef.current,
+              { opacity: 0, y: labelIn.y },
+              { opacity: 1, y: 0, duration: labelIn.duration },
+              cover - labelIn.lead,
+            )
             .to({}, { duration: hold });
         });
       },

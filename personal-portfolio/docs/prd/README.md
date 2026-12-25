@@ -13,7 +13,7 @@
 | [06-about.md](06-about.md) | About | Selesai |
 | [07-contact.md](07-contact.md) | Contact | Selesai |
 | [08-responsive-accessibility.md](08-responsive-accessibility.md) | Responsive & Accessibility | Selesai |
-| [09-animation-refinement.md](09-animation-refinement.md) | Animation Refinement | Belum dikerjakan |
+| [09-animation-refinement.md](09-animation-refinement.md) | Animation Refinement | Selesai, menunggu penilaian pemilik |
 | [10-audit-production.md](10-audit-production.md) | Audit & Production Readiness | Belum dikerjakan |
 
 Setiap PRD modul juga tunduk pada [Definition of Done](00-master.md#definition-of-done-setiap-phase). Kode `A1`–`A20` merujuk ke [breakdown animasi](../research/04-animation-breakdown.md).
